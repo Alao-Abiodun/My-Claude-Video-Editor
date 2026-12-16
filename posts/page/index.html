@@ -26,6 +26,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:22px;p
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
 h2{font-size:26px;font-weight:800;margin:0}
 .use{color:var(--mut);font-size:14px}
+.angle{margin:2px 0 0;color:#ffc163;font-size:15px}
 .blk{margin-top:16px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .lab{font-weight:600;font-size:15px}
@@ -44,7 +45,7 @@ button.done{background:#22c55e;color:#04220f}
 <header class="top">
   <div>
     <h1>Post captions, ready to copy</h1>
-    <p>One caption per platform for the order-automation reel. Press Copy, then paste it straight into the app.</p>
+    <p>A different angle for each platform, built from the order-automation reel. Press Copy, then paste it straight into the app.</p>
     <p>Before posting, replace <b>[your booking link]</b> with your real link.</p>
     <div class="files"><span>reel-9x16.mp4: Instagram, TikTok, Facebook Reels</span><span>feed-4x5.mp4: LinkedIn, X, Facebook feed</span></div>
   </div>
@@ -55,88 +56,92 @@ button.done{background:#22c55e;color:#04220f}
 <script>
 {
 const P=[
-{id:'linkedin',name:'LinkedIn',use:'Upload feed-4x5.mp4',limit:3000,blocks:[
-{lab:'Post',text:`A Shopify brand doing 1,000+ orders a week.
-A customer success team drowning in copy and paste.
+{id:'linkedin',name:'LinkedIn',angle:'Lessons from the build: a handoff problem, not a workload problem',use:'Upload feed-4x5.mp4',limit:3000,blocks:[
+{lab:'Post',text:`Your support team doesn't have a workload problem.
+It has a handoff problem.
 
-For every new order, someone had to:
-→ open Shopify
-→ push it to Goshippo for the shipping label
-→ trigger the shipped email in Klaviyo
-→ register tracking in AfterShip
-→ log it all to Google Sheets
-→ handle returns by hand
-→ chase bad reviews before they went public
+I worked with a Shopify brand shipping 1,000+ orders a week. Every order travelled through five tools by hand: Shopify, Goshippo, Klaviyo, AfterShip, Google Sheets. None of those steps needed judgment. Together they ate 15+ hours a week, roughly 780 hours a year.
 
-That's 15+ hours a week of manual work.
+What I took away from automating it in n8n:
 
-So I built an n8n automation system: 7 workflows across 5 phases, all triggered automatically by one Shopify webhook.
+1. Automate the boring path. Design for the weird one.
+Labels, shipping emails, tracking and logging run on their own. The real design work was deciding what counts as an exception, and who should see it.
 
-Now the CS team only handles the exceptions the automation flags for them.
+2. Several small workflows beat one giant one.
+We split the system into 7 workflows across 5 phases of an order's life. When something breaks, you know which phase to open.
 
-In the video I walk through Phase 1 on the real n8n canvas: the webhook, the field normalising, the label, the email, the sheet log and the VIP check that pings Slack.
+3. One trigger, one source of truth.
+Everything starts from a single Shopify webhook. Nobody has to remember to run anything.
 
-If you're learning n8n or building AI automation for e-commerce, this pattern is worth studying.
+4. Measure what people no longer touch.
+The team now works a queue of exceptions instead of a queue of orders. That shift matters more than any time-saved number.
 
-Running a store and want this for your ops? I'm offering a free 20-minute strategy call. Link in the first comment.
+The point of automation isn't zero people. It's people only where judgment is needed.
 
-#n8n #Automation #Ecommerce #Shopify #AIAutomation #DTC #NoCode`},
-{lab:'First comment',text:`Book your free 20-minute strategy call here: [your booking link]`}],
+Which step in your operations does everyone quietly hate doing?
+
+#n8n #Ecommerce #Automation #Shopify #Operations`},
+{lab:'First comment',text:`The full Phase 1 walkthrough is in the video above. If you want your own order flow mapped out, I run free 20-minute strategy calls: [your booking link]`}],
 note:'Putting the link in the first comment keeps LinkedIn from showing the post to fewer people.'},
-{id:'x',name:'X / Twitter',use:'Upload feed-4x5.mp4',limit:280,x:true,blocks:[
-{lab:'Post',text:`A Shopify brand doing 1,000+ orders/week was losing 15+ hours a week to copy-paste.
+{id:'x',name:'X / Twitter',angle:'Contrarian hook, then a short thread of design lessons',use:'Upload feed-4x5.mp4',limit:280,x:true,blocks:[
+{lab:'Post',text:`Your CS team isn't slow.
+Your order flow runs through 5 tools that don't talk to each other.
 
-I built 7 n8n workflows across 5 phases, all fired by one Shopify webhook.
-
-Now their CS team only handles the exceptions. Full walkthrough 👇`},
-{lab:'Thread reply 2 (optional)',text:`2/ Before: every order was done by hand. Open Shopify → Goshippo label → Klaviyo shipped email → AfterShip tracking → Google Sheets log. Plus manual returns and chasing bad reviews.`},
-{lab:'Thread reply 3 (optional)',text:`3/ After: the webhook catches the order, normalises the fields, creates the label, sends the email, logs the sheet and checks for VIP orders. Anything unusual gets flagged in Slack.`},
-{lab:'Thread reply 4 (optional)',text:`4/ Want this for your store? Free 20-min strategy call: [your booking link]`}],
+Fixed one for a Shopify brand doing 1,000+ orders/week:
+1 webhook → 7 n8n workflows → people only see the exceptions.`},
+{lab:'Thread reply 2 (optional)',text:`2/ The math nobody does: 15 hours a week of moving data between tabs is about 780 hours a year. That's roughly 20 full work weeks.`},
+{lab:'Thread reply 3 (optional)',text:`3/ Don't build one giant workflow. Split it by stage of the order's life (we ended up with 5 phases). When something breaks, you know exactly where to look.`},
+{lab:'Thread reply 4 (optional)',text:`4/ The hard part wasn't wiring the tools. It was defining "exception": which orders need a human. A VIP order pings Slack. Everything else just flows.`},
+{lab:'Thread reply 5 (optional)',text:`5/ Running a store and losing hours to this? Free 20-min strategy call: [your booking link]`}],
 note:'X counts emoji and links as more than one character; the counter follows X’s rules (a link counts as 23).'},
-{id:'facebook',name:'Facebook',use:'Reel: reel-9x16.mp4 · groups and feed: feed-4x5.mp4',limit:63206,blocks:[
-{lab:'Post',text:`Imagine 1,000+ orders a week… and every single one handled by hand. 😩
+{id:'facebook',name:'Facebook',angle:'Question to store owners, built for comments',use:'Reel: reel-9x16.mp4 · groups and feed: feed-4x5.mp4',limit:63206,blocks:[
+{lab:'Post',text:`Quick question for anyone running an online store 👇
+How many tabs do you open to process ONE order?
 
-That's where this Shopify brand was. Their support team was spending 15+ hours a week:
-✅ opening Shopify for each order
-✅ creating shipping labels in Goshippo
-✅ sending shipped emails in Klaviyo
-✅ registering tracking in AfterShip
-✅ logging everything in Google Sheets
-✅ handling returns and chasing bad reviews
+Shopify. The shipping app. The email tool. Tracking. The spreadsheet.
+Now multiply that by every order, every day.
 
-So I built them an n8n automation system: 7 workflows, 5 phases, all triggered by one Shopify webhook. Now the team only deals with the exceptions the system flags.
+One brand I worked with was doing it more than 1,000 times a week. Their support team spent 15+ hours every week moving the same order details from one tool to the next.
 
-Watch the video to see the real workflow, node by node. 👇
+The fix wasn't more hands. It was getting the tools to talk to each other.
+Now a new order sets the whole chain off by itself, and the team only steps in when an order actually needs a person, like a VIP customer.
 
-Run an online store and want this for your business? Comment "AUTOMATE" or book a free 20-minute strategy call: [your booking link]
+The video shows how it's wired, step by step.
 
-#n8n #automation #ecommerce #shopify #smallbusiness`}]},
-{id:'instagram',name:'Instagram',use:'Reel: reel-9x16.mp4',limit:2200,blocks:[
-{lab:'Caption',text:`Your support team is drowning in manual work. 😮‍💨
+Tell me in the comments: what's the most repetitive thing you do for every order? I'll reply with how I'd automate it. 💬
 
-This Shopify brand does 1,000+ orders a week, and every order was copy-paste:
-Shopify → Goshippo label → Klaviyo email → AfterShip tracking → Google Sheets.
+Free 20-minute strategy call: [your booking link]
 
-15+ hours a week. Gone.
+#ecommerce #shopify #automation #smallbusiness #n8n`}]},
+{id:'instagram',name:'Instagram',angle:'Save-worthy checklist',use:'Reel: reel-9x16.mp4',limit:2200,blocks:[
+{lab:'Caption',text:`5 order tasks no growing store should still do by hand 👇
 
-I built 7 n8n workflows across 5 phases, all triggered by one Shopify webhook. Now the team only handles the exceptions. ⚡
+1. Copying order details into the shipping app
+2. Creating labels one at a time
+3. Sending “your order has shipped” emails
+4. Typing tracking numbers into a tracking tool
+5. Updating the order spreadsheet
 
-Save this if you're learning n8n or AI automation for e-commerce. 📌
+The brand in this video was doing all five, for every order, at 1,000+ orders a week. That came to more than 15 hours a week.
 
-Want this for your store? Free 20-min strategy call: link in bio.
+Now one Shopify webhook starts the whole chain in n8n, and the team only looks at the orders that need a human.
 
-#n8n #automation #aiautomation #ecommerce #shopify #shopifystore #dtcbrand #nocode #workflowautomation #automationengineer`}]},
-{id:'tiktok',name:'TikTok',use:'reel-9x16.mp4',limit:2200,blocks:[
-{lab:'Caption',text:`1,000+ orders a week, all done by hand 😳 So I automated it with n8n: 7 workflows, 5 phases, one Shopify webhook. Support team now only handles the exceptions. Free strategy call: link in bio 🔗
+📌 Save this for when your store hits that point.
+💬 Comment “AUTOMATE” and I’ll tell you which step to start with.
+🔗 Free strategy call: link in bio.
 
-#n8n #automation #ecommerce #shopify #aiautomation #smallbusiness #techtok #learnontiktok`}]}
+#n8n #automation #ecommerce #shopify #shopifytips #dtcbrand #ecommercetips #workflowautomation #smallbusinesstips #aiautomation`}]},
+{id:'tiktok',name:'TikTok',angle:'POV hook, short and curious',use:'reel-9x16.mp4',limit:2200,blocks:[
+{lab:'Caption',text:`POV: you run a Shopify store and every order means opening 5 tabs 😵‍💫 This is how one webhook took over 15+ hours of weekly busywork. Would you trust automation with your orders? 👀
+
+#n8n #automation #shopify #ecommerce #smallbusiness #techtok #ecommercetips`}]}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // X weights: most Latin/punctuation = 1, everything else (emoji, CJK, arrows) = 2, URLs = 23
 const xLen=s=>{const t=s.replace(/https?:\/\/\S+/g,'x'.repeat(23));let n=0;for(const ch of new Intl.Segmenter().segment(t)){const c=ch.segment.codePointAt(0);n+=(c<=0x10ff||(c>=0x2000&&c<=0x200d)||(c>=0x2010&&c<=0x201f)||(c>=0x2032&&c<=0x2037))?1:2}return n};
 const len=s=>[...s].length;
 document.getElementById('nav').innerHTML=P.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
-document.getElementById('list').innerHTML=P.map((p,i)=>`<section id="${p.id}"><div class="head"><h2>${p.name}</h2><span class="use">${esc(p.use)}</span></div>${p.blocks.map((b,j)=>{const n=p.x?xLen(b.text):len(b.text);return `<div class="blk"><div class="bar"><span class="lab">${esc(b.lab)} <span class="cnt${n>p.limit?' over':''}">${n.toLocaleString()} / ${p.limit.toLocaleString()} characters</span></span><button type="button" id="c-${i}-${j}" data-i="${i}" data-j="${j}">Copy</button></div><pre id="t-${i}-${j}">${esc(b.text)}</pre></div>`}).join('')}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</section>`).join('');
+document.getElementById('list').innerHTML=P.map((p,i)=>`<section id="${p.id}"><div class="head"><h2>${p.name}</h2><span class="use">${esc(p.use)}</span></div><p class="angle">${esc(p.angle)}</p>${p.blocks.map((b,j)=>{const n=p.x?xLen(b.text):len(b.text);return `<div class="blk"><div class="bar"><span class="lab">${esc(b.lab)} <span class="cnt${n>p.limit?' over':''}">${n.toLocaleString()} / ${p.limit.toLocaleString()} characters</span></span><button type="button" id="c-${i}-${j}" data-i="${i}" data-j="${j}">Copy</button></div><pre id="t-${i}-${j}">${esc(b.text)}</pre></div>`}).join('')}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</section>`).join('');
 const fallback=(el)=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=P[b.dataset.i],blk=p.blocks[b.dataset.j],pre=document.getElementById(`t-${b.dataset.i}-${b.dataset.j}`);let ok=false;try{await navigator.clipboard.writeText(blk.text);ok=true}catch(err){ok=fallback(pre)}b.textContent=ok?'Copied':'Text selected: press Ctrl/Cmd+C';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},2200)});
 }
