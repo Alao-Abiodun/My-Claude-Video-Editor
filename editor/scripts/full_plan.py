@@ -14,7 +14,7 @@ activity = json.load(open(sys.argv[2]))
 FIX = {'webook': 'webhook', 'webbook': 'webhook', 'mac': 'mark', 'clavio': 'Klaviyo', 'invent': 'event', 'goshippo': 'Goshippo',
        'other': 'order', 'gogosheet': 'Google Sheets', 'labor': 'label', 'face': 'phase', 'market': 'order', 'filled': 'fulfilled', 'yeah': 'here'}
 MERGE = [(('go', 'shippo'), 'Goshippo'), (('go', 'ship', 'who'), 'Goshippo'), (('cloud', 'view'), 'Klaviyo'), (('gogol', 'sheet'), 'Google Sheets'), (('24', '.95'), '$24.95')]
-DROP = {('else', 109.14)}
+DROP = {('else', 109.1)}  # matched within 0.1 s
 FIELDS_AT = [64.60, 65.86, 71.82, 74.00, 78.14]
 
 
@@ -34,7 +34,7 @@ while i < len(aligned):
             i += len(seq); done = True; break
     if done:
         continue
-    if (core(a['w']), round(a['s'], 2)) in DROP:
+    if any(core(a['w']) == w and abs(a['s'] - t) < 0.1 for w, t in DROP):
         i += 1; continue
     c = core(a['w'])
     w = a['w']
