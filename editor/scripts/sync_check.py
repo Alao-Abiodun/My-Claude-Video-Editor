@@ -21,8 +21,10 @@ CAP = (1380, 1700)
 
 
 def frames(video, f0, n):
-    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{f0 / FPS:.4f}', '-i', video, '-frames:v', str(n),
-           '-vf', f'scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+    # seek 2 s early, keep absolute timestamps, then pick frames by exact frame number
+    cmd = ['ffmpeg', '-v', 'error', '-copyts', '-ss', f'{max(0, f0 / FPS - 2):.4f}', '-i', video,
+           '-vf', f"select='between(round(t*{FPS}),{f0},{f0 + n - 1})',scale={W}:{H}",
+           '-vsync', '0', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.int16)
 
@@ -40,15 +42,12 @@ def white(a):
     return (a.min(axis=-1) > 235).sum(axis=(1, 2))
 
 
-def onset(series, rising=True):
-    """first index where the series steps up clearly above its earlier level"""
+def onset(series, lo=4, hi=17):
+    """frame index of the strongest upward step in the window around the word"""
     s = np.asarray(series, float)
-    base = s[:3].max()
-    jump = max(40.0, 0.25 * (s.max() - base))
-    for i in range(3, len(s)):
-        if s[i] - s[:i].max() > jump * 0.5 and s[i] - base > jump:
-            return i
-    return None
+    d = np.diff(s)
+    i = int(np.argmax(d[lo - 1:hi])) + lo
+    return i if d[i - 1] > max(150.0, 0.2 * (s.max() - s.min())) else None
 
 
 def change_onset(a):
@@ -66,8 +65,8 @@ def main():
     words = words['words'] if isinstance(words, dict) else words
     rows = []
     for c in json.load(open(checks)):
-        key = c['word'].lower()
-        cand = [w for w in words if w['w'].lower().strip('.,!?:;') == key]
+        keys = [k.lower() for k in [c['word']] + c.get('alias', [])]
+        cand = [w for w in words if w['w'].lower().strip('.,!?:;') in keys]
         w = min(cand, key=lambda w: abs(w['s'] - c['near']))
         t = w['s']
         f_word = t * FPS
@@ -75,7 +74,7 @@ def main():
         a = frames(video, f0, 21)
         reg = band(a, *c['region'])
         idx = onset(orange(reg)) if c.get('kind', 'orange') == 'orange' else change_onset(reg)
-        cap = onset(white(band(a, *CAP)))
+        cap = onset(orange(band(a, *CAP)))
         hl = None if idx is None else (f0 + idx) / FPS
         cp = None if cap is None else (f0 + cap) / FPS
         rows.append((c['word'], t, hl, cp))

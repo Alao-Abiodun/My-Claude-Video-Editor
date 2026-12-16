@@ -109,7 +109,7 @@ def cam(t, cx, cy, z, why):
 
 for r in rings:  # punch-in on the word
     z = max(1.35, min(2.4, 0.62 * VIEW_W / max(r['w'], 60)))
-    cam(r['a'], r['x'] + r['w'] / 2, r['y'] + r['h'] / 2, z, 'ring:' + r['word'])
+    cam(r['a'] - 0.3, r['x'] + r['w'] / 2, r['y'] + r['h'] / 2, z, 'ring:' + r['word'])
 
 # activity-driven framing in between (every ~2.6 s where no ring is active)
 def ring_active(t):
