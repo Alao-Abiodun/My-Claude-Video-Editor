@@ -23,8 +23,8 @@ export const wt = (word: string, near: number) => {
   return best.s;
 };
 /** frame on which a highlight keyed to time t appears */
-// a highlight shows on the frame that contains the word's start (15 ms margin) -> never a frame late
-const F = (t: number) => Math.floor((t - 0.015) * FPS);
+// a highlight shows on exactly the frame that contains the word's start: never before, never after
+const F = (t: number) => Math.floor(t * FPS + 1e-6);
 const useF = () => useCurrentFrame();
 /** pop factor: null before the anchor frame, then scale 1.22→1 over 6 frames */
 const pop = (f: number, t: number) => {
