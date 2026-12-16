@@ -1,0 +1,88 @@
+"""Measure highlight-vs-voice sync in a rendered video.
+
+usage: python3 scripts/sync_check.py <video.mp4> <aligned_render.json> <checks.json>
+
+checks.json: [{"word": "order", "near": 4.66, "region": [y0, y1], "kind": "orange"|"change"}, ...]
+  word/near   -> the spoken word; its start is looked up in aligned_render.json, which is
+                 forced alignment run on THIS file's audio (so the voice side is measured, not assumed)
+  region      -> vertical band of the 1080x1920 frame where the highlight lives
+  kind        -> "orange": count gradient/orange pixels; "change": frame-to-frame pixel change
+
+For each check it decodes the frames around the word, finds the first frame where the
+highlight shows up, and prints the delta (highlight frame - word start) in ms.
+Negative = highlight early, positive = late. Caption onset is measured the same way.
+"""
+import json, subprocess, sys
+import numpy as np
+
+FPS = 30
+W, H = 540, 960  # frames decoded at half size
+CAP = (1380, 1700)
+
+
+def frames(video, f0, n):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{f0 / FPS:.4f}', '-i', video, '-frames:v', str(n),
+           '-vf', f'scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3).astype(np.int16)
+
+
+def band(a, y0, y1):
+    return a[:, y0 // 2:y1 // 2]
+
+
+def orange(a):
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    return ((r > 215) & (g > 70) & (g < 215) & (b < 110) & (r - b > 140)).sum(axis=(1, 2))
+
+
+def white(a):
+    return (a.min(axis=-1) > 235).sum(axis=(1, 2))
+
+
+def onset(series, rising=True):
+    """first index where the series steps up clearly above its earlier level"""
+    s = np.asarray(series, float)
+    base = s[:3].max()
+    jump = max(40.0, 0.25 * (s.max() - base))
+    for i in range(3, len(s)):
+        if s[i] - s[:i].max() > jump * 0.5 and s[i] - base > jump:
+            return i
+    return None
+
+
+def change_onset(a):
+    d = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2, 3))
+    base = np.median(d[:6]) + 0.5
+    for i, v in enumerate(d):
+        if i >= 4 and v > max(3 * base, 1.5):
+            return i + 1
+    return None
+
+
+def main():
+    video, aligned, checks = sys.argv[1:4]
+    words = json.load(open(aligned))
+    words = words['words'] if isinstance(words, dict) else words
+    rows = []
+    for c in json.load(open(checks)):
+        key = c['word'].lower()
+        cand = [w for w in words if w['w'].lower().strip('.,!?:;') == key]
+        w = min(cand, key=lambda w: abs(w['s'] - c['near']))
+        t = w['s']
+        f_word = t * FPS
+        f0 = int(round(f_word)) - 10
+        a = frames(video, f0, 21)
+        reg = band(a, *c['region'])
+        idx = onset(orange(reg)) if c.get('kind', 'orange') == 'orange' else change_onset(reg)
+        cap = onset(white(band(a, *CAP)))
+        hl = None if idx is None else (f0 + idx) / FPS
+        cp = None if cap is None else (f0 + cap) / FPS
+        rows.append((c['word'], t, hl, cp))
+        fmt = lambda x: '   n/a' if x is None else f'{(x - t) * 1000:+6.0f}'
+        print(f"{c['word']:>10}  voice {t:7.2f}s  highlight {fmt(hl)} ms  caption {fmt(cp)} ms")
+    json.dump(rows, open(checks.replace('.json', '_result.json'), 'w'))
+
+
+if __name__ == '__main__':
+    main()
