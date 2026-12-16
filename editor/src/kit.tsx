@@ -56,6 +56,17 @@ const P: Record<string, React.ReactNode> = {
   repeat: <><path d="m17 2 4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="m7 22-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></>,
   phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" />,
   check: <path d="m5 12 5 5 9-10" />,
+  hook: <><circle cx="12" cy="7" r="3" /><circle cx="6" cy="17" r="3" /><circle cx="18" cy="17" r="3" /><path d="m10.5 9.5-3 5M13.5 9.5l3 5M9 17h6" /></>,
+  edit: <><path d="M4 20h4l10-10-4-4L4 16z" /><path d="m13 7 4 4" /></>,
+  reply: <><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>,
+  print: <><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M6 14h12v7H6z" /></>,
+  hand: <><path d="M3 15h4l5 3 7-4-2-2-5 2" /><path d="M7 15V9h4l3 3" /></>,
+  chat: <path d="M4 5h16v11H9l-5 4z" />,
+  skip: <path d="m5 5 7 7-7 7M13 5l7 7-7 7" />,
+  filter: <path d="M3 4h18l-7 9v6l-4 2v-8z" />,
+  pick: <path d="M7 11V5a2 2 0 0 1 4 0v6M11 10V4a2 2 0 0 1 4 0v7M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-14 0v-3a2 2 0 0 1 2-2" />,
+  dollar: <path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />,
+  id: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 10h4M7 14h7" /><circle cx="16.5" cy="11" r="1.5" /></>,
 };
 export const Icon: React.FC<{n: string; size: number; stroke?: number}> = ({n, size, stroke = 2}) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="#fff" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">

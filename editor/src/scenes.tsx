@@ -2,13 +2,13 @@ import React from 'react';
 import {useCurrentFrame, interpolate} from 'remotion';
 import {Scene, Pill, Headline, Card, Circle, GradText, Glass, Tile, useIn, useT, ease, C} from './kit';
 
-const Left: React.FC<{children: React.ReactNode; top?: number}> = ({children, top = 220}) => (
+export const Left: React.FC<{children: React.ReactNode; top?: number}> = ({children, top = 220}) => (
   <div style={{position: 'absolute', left: 150, right: 150, top}}>{children}</div>
 );
-const Center: React.FC<{children: React.ReactNode; top?: number}> = ({children, top}) => (
+export const Center: React.FC<{children: React.ReactNode; top?: number}> = ({children, top}) => (
   <div style={{position: 'absolute', left: 120, right: 120, top: top ?? 0, bottom: top === undefined ? 0 : undefined, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: top === undefined ? 'center' : 'flex-start', textAlign: 'center'}}>{children}</div>
 );
-const Row: React.FC<{children: React.ReactNode; gap?: number; mt?: number; justify?: string}> = ({children, gap = 32, mt = 56, justify}) => (
+export const Row: React.FC<{children: React.ReactNode; gap?: number; mt?: number; justify?: string}> = ({children, gap = 32, mt = 56, justify}) => (
   <div style={{display: 'flex', gap, marginTop: mt, justifyContent: justify}}>{children}</div>
 );
 
@@ -37,7 +37,7 @@ export const S2: React.FC = () => (
 );
 
 /* 3 ─ The client */
-const Count: React.FC<{to: number; at: number; dur: number; suffix?: string; comma?: boolean}> = ({to, at, dur, suffix = '', comma}) => {
+export const Count: React.FC<{to: number; at: number; dur: number; suffix?: string; comma?: boolean}> = ({to, at, dur, suffix = '', comma}) => {
   const t = useT();
   const v = Math.round(ease(t, at, at + dur, 0, to));
   return <>{comma ? v.toLocaleString('en-US') : v}{suffix}</>;
@@ -156,7 +156,7 @@ const PhaseCard: React.FC<{i: number; at: number}> = ({i, at}) => {
 };
 
 /* 10 ─ One order end to end (diagram draws left → right) */
-const Node: React.FC<{c: string; icon: string; label: string; at: number}> = ({c, icon, label, at}) => {
+export const Node: React.FC<{c: string; icon: string; label: string; at: number}> = ({c, icon, label, at}) => {
   const p = useIn(at, 10);
   return (
     <div style={{...Glass, display: 'flex', alignItems: 'center', gap: 20, padding: '24px 34px', borderRadius: 26, opacity: Math.min(1, p * 2), transform: `scale(${0.5 + 0.5 * p})`}}>
@@ -165,7 +165,7 @@ const Node: React.FC<{c: string; icon: string; label: string; at: number}> = ({c
     </div>
   );
 };
-const Wire: React.FC<{a: number; b: number}> = ({a, b}) => {
+export const Wire: React.FC<{a: number; b: number}> = ({a, b}) => {
   const t = useT();
   const p = ease(t, a, b);
   const dot = t > b ? ((t - b) * 0.9) % 1 : -1;

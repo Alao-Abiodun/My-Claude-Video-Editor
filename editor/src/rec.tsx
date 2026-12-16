@@ -1,11 +1,13 @@
 import React from 'react';
-import {OffthreadVideo, staticFile, useVideoConfig} from 'remotion';
-import {Scene, useT, ease, useIn, C, FPS} from './kit';
+import {OffthreadVideo, Sequence, staticFile, useVideoConfig} from 'remotion';
+import {Scene, useT, ease, useIn, C} from './kit';
 import wordsJson from './words.json';
 
-type Cam = {cx: number; cy: number; z: number};
-type Shot = {a: number; b: number; from: Cam; to: Cam; tA?: number; tB?: number};
-type Ring = {a: number; b: number; x: number; y: number; w: number; h: number};
+export type Cam = {cx: number; cy: number; z: number};
+export type Shot = {a: number; b: number; from: Cam; to: Cam; tA?: number; tB?: number};
+export type Ring = {a: number; b: number; x: number; y: number; w: number; h: number};
+export type Chip = {a: number; b: number; text: string; bg?: string; x: number; y: number};
+export type Word = {w: string; s: number; e: number};
 
 const SRC_W = 1280, SRC_H = 704;
 const BOX = {left: 160, top: 56, w: 1600, h: 880};
@@ -40,16 +42,22 @@ const RingBox: React.FC<{r: Ring; cam: Cam}> = ({r, cam}) => {
   );
 };
 
-type W = {w: string; s: number; e: number};
-const WORDS = wordsJson as W[];
-const KEY = new Set(['webhook', 'exceptions', 'automatically', 'phase', 'one', 'flags']);
-
-const Captions: React.FC<{a: number; b: number}> = ({a, b}) => {
+/** label chip pinned to the frame (box pixels) */
+const ChipBox: React.FC<{c: Chip}> = ({c}) => {
+  const p = useIn(c.a, 9);
   const t = useT();
-  const ws = WORDS.filter((w) => w.s >= a - 0.05 && w.s < b);
-  // chunk into ≤5 words, breaking after punctuation
-  const chunks: W[][] = [];
-  let cur: W[] = [];
+  if (t < c.a || t > c.b) return null;
+  const out = ease(t, c.b - 0.25, c.b);
+  return (
+    <div style={{position: 'absolute', left: c.x, top: c.y, padding: '14px 28px', borderRadius: 99, background: c.bg ?? C.g, color: '#fff', fontWeight: 800, fontSize: 40, boxShadow: '0 12px 30px rgba(0,0,0,.35)', opacity: p * (1 - out), transform: `scale(${p})`}}>{c.text}</div>
+  );
+};
+
+const Captions: React.FC<{a: number; b: number; words: Word[]; keys: Set<string>}> = ({a, b, words, keys}) => {
+  const t = useT();
+  const ws = words.filter((w) => w.s >= a - 0.05 && w.s < b);
+  const chunks: Word[][] = [];
+  let cur: Word[] = [];
   ws.forEach((w) => {
     cur.push(w);
     if (cur.length >= 5 || /[.,!?]$/.test(w.w)) {
@@ -68,7 +76,7 @@ const Captions: React.FC<{a: number; b: number}> = ({a, b}) => {
         const p = Math.min(1, Math.max(0, (t - w.s) / 0.12));
         if (t < w.s) return null;
         const clean = w.w.replace(/[^a-zA-Z0-9'-]/g, '');
-        const key = KEY.has(clean.toLowerCase());
+        const key = keys.has(clean.toLowerCase());
         const speaking = t >= w.s && t <= w.e + 0.05;
         return (
           <span key={i} style={{display: 'inline-block', color: key ? C.o : '#15122e', transform: `translateY(${(1 - p) * 18}px) scale(${speaking ? 1.08 : 1})`, opacity: p}}>
@@ -80,12 +88,20 @@ const Captions: React.FC<{a: number; b: number}> = ({a, b}) => {
   );
 };
 
-const Rec: React.FC<{a: number; b: number; shots: Shot[]; rings: Ring[]}> = ({a, b, shots, rings}) => {
+/**
+ * Screen recording in the green frame.
+ * a/b: output seconds. videoAt: output second at which the source video's t=0 plays.
+ */
+export const Rec: React.FC<{
+  a: number; b: number; shots: Shot[]; rings?: Ring[]; chips?: Chip[];
+  src: string; videoAt: number; words: Word[]; keys: Set<string>;
+}> = ({a, b, shots, rings = [], chips = [], src, videoAt, words, keys}) => {
   const t = useT();
   const {fps} = useVideoConfig();
   const cam = camAt(shots, t);
   const s = BASE * cam.z;
   const enter = useIn(a, 14);
+  const from = Math.round(a * fps);
   return (
     <Scene a={a} b={b}>
       <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#f6f7fb,#e9ecf4)'}}>
@@ -93,18 +109,24 @@ const Rec: React.FC<{a: number; b: number; shots: Shot[]; rings: Ring[]}> = ({a,
       </div>
       <div style={{position: 'absolute', left: BOX.left, top: BOX.top, width: BOX.w, height: BOX.h, borderRadius: 30, overflow: 'hidden', border: `7px solid ${C.g}`, boxShadow: '0 30px 70px rgba(30,40,90,.22)', transform: `scale(${0.92 + 0.08 * enter})`, background: '#1c1c1c'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: SRC_W, height: SRC_H, transformOrigin: '0 0', transform: `translate(${BOX.w / 2 - cam.cx * s}px, ${BOX.h / 2 - cam.cy * s}px) scale(${s})`}}>
-          <OffthreadVideo src={staticFile('media/main.mp4')} muted trimBefore={Math.round(a * fps)} style={{width: SRC_W, height: SRC_H}} />
+          <Sequence from={from} durationInFrames={Math.round((b - a + 0.4) * fps)} layout="none">
+            <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.max(0, Math.round((a - videoAt) * fps))} style={{width: SRC_W, height: SRC_H}} />
+          </Sequence>
         </div>
         {rings.map((r, i) => <RingBox key={i} r={r} cam={cam} />)}
+        {chips.map((c, i) => <ChipBox key={i} c={c} />)}
       </div>
-      <Captions a={a} b={b} />
+      <Captions a={a} b={b} words={words} keys={keys} />
     </Scene>
   );
 };
 
-/* source-pixel coordinates of nodes in the recording */
+/* ---------------- video 1 (main.mp4) ---------------- */
+const V1 = {src: 'media/main.mp4', videoAt: 0, words: wordsJson as Word[], keys: new Set(['webhook', 'exceptions', 'automatically', 'phase', 'one', 'flags'])};
+
 export const Rec1: React.FC = () => (
   <Rec
+    {...V1}
     a={48.6}
     b={57}
     shots={[
@@ -122,6 +144,7 @@ export const Rec1: React.FC = () => (
 
 export const Rec2: React.FC = () => (
   <Rec
+    {...V1}
     a={74.1}
     b={79.5}
     shots={[
@@ -131,5 +154,3 @@ export const Rec2: React.FC = () => (
     rings={[{a: 76.8, b: 79.6, x: 92, y: 335, w: 330, h: 112}]}
   />
 );
-
-export const _fps = FPS;
