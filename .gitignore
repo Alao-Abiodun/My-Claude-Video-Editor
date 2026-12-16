@@ -2,3 +2,4 @@ node_modules/
 editor/out/
 editor/public/media/
 *.mp4
+__pycache__/
