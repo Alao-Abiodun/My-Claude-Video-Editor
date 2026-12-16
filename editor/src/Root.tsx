@@ -5,6 +5,7 @@ import {FPS} from './kit';
 import {Order, ORDER_DURATION} from './order/Order';
 import {Reel, REEL_DURATION} from './reel/Reel';
 import {Full, FULL_DURATION} from './full/Full';
+import {MReel, MREEL_DURATION} from './mreel/MReel';
 
 const handle = delayRender('fonts');
 Promise.all(
@@ -20,6 +21,8 @@ export const Root: React.FC = () => (
     <Composition id="Main" component={Main} durationInFrames={Math.round(DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="OrderPlaced" component={Order} durationInFrames={Math.round(ORDER_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Reel" component={Reel} durationInFrames={Math.round(REEL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
+ <Composition id="MainReel" component={MReel} defaultProps={{fmt: 'reel' as const}} durationInFrames={Math.round(MREEL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="MainFeed" component={MReel} defaultProps={{fmt: 'feed' as const}} durationInFrames={Math.round(MREEL_DURATION * FPS)} fps={FPS} width={1080} height={1350} />
     <Composition id="ReelFull" component={Full} durationInFrames={Math.round(FULL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

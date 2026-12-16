@@ -16,7 +16,7 @@ import json, subprocess, sys
 import numpy as np
 
 FPS = 30
-W, H = 540, 960  # frames decoded at half size
+W, H = 540, 960  # frames decoded at half size (H set from the video in main)
 CAP = (1380, 1700)
 
 
@@ -60,7 +60,10 @@ def change_onset(a):
 
 
 def main():
+    global H
     video, aligned, checks = sys.argv[1:4]
+    wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.split(',')
+    H = int(int(wh[1]) * W / int(wh[0]))
     words = json.load(open(aligned))
     words = words['words'] if isinstance(words, dict) else words
     rows = []
@@ -74,9 +77,10 @@ def main():
         a = frames(video, f0, 21)
         reg = band(a, *c['region'])
         idx = onset(orange(reg)) if c.get('kind', 'orange') == 'orange' else change_onset(reg)
-        cap = onset(orange(band(a, *CAP)))
+        cap = onset(orange(band(a, *c.get('cap', CAP))))
         hl = None if idx is None else (f0 + idx) / FPS
         cp = None if cap is None else (f0 + cap) / FPS
+        if c.get('nocap'): cp = None
         rows.append((c['word'], t, hl, cp))
         fmt = lambda x: '   n/a' if x is None else f'{(x - t) * 1000:+6.0f}'
         print(f"{c['word']:>10}  voice {t:7.2f}s  highlight {fmt(hl)} ms  caption {fmt(cp)} ms")

@@ -1,0 +1,164 @@
+[
+ {
+  "a": 0.0,
+  "b": 7.71,
+  "tempo": 1.2,
+  "rate_out": 5.92,
+  "text": "Hi everyone, I want to show you an automation I built for a DTC e -commerce store,",
+  "out_a": 0.0,
+  "out_b": 6.425
+ },
+ {
+  "a": 7.71,
+  "b": 15.780000000000001,
+  "tempo": 1.2,
+  "rate_out": 5.48,
+  "text": "a kind of Shopify brand doing 1000 plus orders a week, where the customer success team is drowning in manual work. Before automation,",
+  "out_a": 6.425,
+  "out_b": 13.15
+ },
+ {
+  "a": 15.780000000000001,
+  "b": 18.8,
+  "tempo": 1.1,
+  "rate_out": 6.77,
+  "text": "someone had to open Shopify for every new order,",
+  "out_a": 13.15,
+  "out_b": 15.8955
+ },
+ {
+  "a": 18.8,
+  "b": 21.310000000000002,
+  "tempo": 1.1,
+  "rate_out": 6.81,
+  "text": "push it to Goshippo for label generation,",
+  "out_a": 15.8955,
+  "out_b": 18.1773
+ },
+ {
+  "a": 21.310000000000002,
+  "b": 23.48,
+  "tempo": 1.1,
+  "rate_out": 6.32,
+  "text": "trigger the shipped email in Klaviyo,",
+  "out_a": 18.1773,
+  "out_b": 20.15
+ },
+ {
+  "a": 23.48,
+  "b": 25.66,
+  "tempo": 1.2,
+  "rate_out": 6.43,
+  "text": "register tracking with after ship,",
+  "out_a": 20.15,
+  "out_b": 21.9667
+ },
+ {
+  "a": 25.66,
+  "b": 27.42,
+  "tempo": 1.1,
+  "rate_out": 7.73,
+  "text": "logs everything to Google Sheets,",
+  "out_a": 21.9667,
+  "out_b": 23.5667
+ },
+ {
+  "a": 27.42,
+  "b": 29.72,
+  "tempo": 1.2,
+  "rate_out": 4.67,
+  "text": "handles returns manually,",
+  "out_a": 23.5667,
+  "out_b": 25.4834
+ },
+ {
+  "a": 29.72,
+  "b": 32.76,
+  "tempo": 1.2,
+  "rate_out": 5.63,
+  "text": "then chase down bad review before they go public,",
+  "out_a": 25.4834,
+  "out_b": 28.0167
+ },
+ {
+  "a": 32.76,
+  "b": 34.76,
+  "tempo": 1.2,
+  "rate_out": 4.39,
+  "text": "over 15 hours a week,",
+  "out_a": 28.0167,
+  "out_b": 29.6834
+ },
+ {
+  "a": 34.76,
+  "b": 36.519999999999996,
+  "tempo": 1.2,
+  "rate_out": 6.52,
+  "text": "all copy and paste.",
+  "out_a": 29.6834,
+  "out_b": 31.15
+ },
+ {
+  "a": 36.519999999999996,
+  "b": 45.849999999999994,
+  "tempo": 1.2,
+  "rate_out": 4.31,
+  "text": "So definitely this is actually a huge amount of work. So I built an n8n workflows automation system,",
+  "out_a": 31.15,
+  "out_b": 38.9251
+ },
+ {
+  "a": 45.849999999999994,
+  "b": 55.129999999999995,
+  "tempo": 1.2,
+  "rate_out": 5.88,
+  "text": "this is a 7 workflows across 5 phases all triggered automatically by the Shopify webhook. The CS team workload dropped to just handling the exceptions",
+  "out_a": 38.9251,
+  "out_b": 46.6584
+ },
+ {
+  "a": 55.129999999999995,
+  "b": 56.83,
+  "tempo": 1.1,
+  "rate_out": 6.67,
+  "text": "the automation flags for them.",
+  "out_a": 46.6584,
+  "out_b": 48.2039
+ },
+ {
+  "a": 56.83,
+  "b": 68.15,
+  "tempo": 1.2,
+  "rate_out": 5.08,
+  "text": "In this video, I will walk you through every phases showing you the actual node and you will see the order move through the system from checkout to delivered to reviewed.",
+  "out_a": 48.2039,
+  "out_b": 57.6372
+ },
+ {
+  "a": 68.15,
+  "b": 71.59,
+  "tempo": 1.1,
+  "rate_out": 6.82,
+  "text": "So if you are learning n8n or AI automation for e -commerce,",
+  "out_a": 57.6372,
+  "out_b": 60.7645
+ },
+ {
+  "a": 71.59,
+  "b": 77.35,
+  "tempo": 1.2,
+  "rate_out": 3.57,
+  "text": "this pattern is to see. Let's dive it in. And here is the phase one,",
+  "out_a": 60.7645,
+  "out_b": 65.5645
+ },
+ {
+  "a": 77.35,
+  "b": 79.505125,
+  "tempo": 1.2,
+  "rate_out": 4.39,
+  "text": "let's start here.",
+  "out_a": 65.5645,
+  "out_b": 67.3604
+ }
+]
