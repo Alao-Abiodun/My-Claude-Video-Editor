@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order automation social posts</title>
+<meta name="claude:search" content="A copy-ready set of social media captions for an n8n order-automation video, one card per platform: LinkedIn, X, Facebook, Instagram and TikTok. Each card has a Copy button and a character count against the platform limit. Dark navy page with a vertical video cover and orange accents, like a caption kit or post planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f33;--card:#171a48;--line:#2b2f6b;--ink:#f4f4fb;--mut:#b6b8d8;--acc:#ff8a2a;--grad:linear-gradient(90deg,#ffd23f,#ff6a1a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+.top img{width:100%;border-radius:22px;border:3px solid #22c55e;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px}
+.top p{color:var(--mut);margin:0 0 10px;max-width:60ch}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.files span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 8px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:16px max(5vw,16px) 64px;display:grid;gap:22px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
+h2{font-size:26px;font-weight:800;margin:0}
+.use{color:var(--mut);font-size:14px}
+.blk{margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.lab{font-weight:600;font-size:15px}
+.cnt{font-size:14px;color:var(--mut)}
+.cnt.over{color:#ff5c6c;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:15px/1.6 Poppins,system-ui,sans-serif;background:#0f1238;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink)}
+button{font:600 15px Poppins,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--grad);color:#1a1030;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.done{background:#22c55e;color:#04220f}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr) 110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Post captions, ready to copy</h1>
+    <p>One caption per platform for the order-automation reel. Press Copy, then paste it straight into the app.</p>
+    <p>Before posting, replace <b>[your booking link]</b> with your real link.</p>
+    <div class="files"><span>reel-9x16.mp4: Instagram, TikTok, Facebook Reels</span><span>feed-4x5.mp4: LinkedIn, X, Facebook feed</span></div>
+  </div>
+  <img src="cover.jpg" alt="Reel cover: Your support team is drowning in manual work">
+</header>
+<nav class="scroll" id="nav"></nav>
+<main id="list"></main>
+<script>
+{
+const P=[
+{id:'linkedin',name:'LinkedIn',use:'Upload feed-4x5.mp4',limit:3000,blocks:[
+{lab:'Post',text:`A Shopify brand doing 1,000+ orders a week.
+A customer success team drowning in copy and paste.
+
+For every new order, someone had to:
+→ open Shopify
+→ push it to Goshippo for the shipping label
+→ trigger the shipped email in Klaviyo
+→ register tracking in AfterShip
+→ log it all to Google Sheets
+→ handle returns by hand
+→ chase bad reviews before they went public
+
+That's 15+ hours a week of manual work.
+
+So I built an n8n automation system: 7 workflows across 5 phases, all triggered automatically by one Shopify webhook.
+
+Now the CS team only handles the exceptions the automation flags for them.
+
+In the video I walk through Phase 1 on the real n8n canvas: the webhook, the field normalising, the label, the email, the sheet log and the VIP check that pings Slack.
+
+If you're learning n8n or building AI automation for e-commerce, this pattern is worth studying.
+
+Running a store and want this for your ops? I'm offering a free 20-minute strategy call. Link in the first comment.
+
+#n8n #Automation #Ecommerce #Shopify #AIAutomation #DTC #NoCode`},
+{lab:'First comment',text:`Book your free 20-minute strategy call here: [your booking link]`}],
+note:'Putting the link in the first comment keeps LinkedIn from showing the post to fewer people.'},
+{id:'x',name:'X / Twitter',use:'Upload feed-4x5.mp4',limit:280,x:true,blocks:[
+{lab:'Post',text:`A Shopify brand doing 1,000+ orders/week was losing 15+ hours a week to copy-paste.
+
+I built 7 n8n workflows across 5 phases, all fired by one Shopify webhook.
+
+Now their CS team only handles the exceptions. Full walkthrough 👇`},
+{lab:'Thread reply 2 (optional)',text:`2/ Before: every order was done by hand. Open Shopify → Goshippo label → Klaviyo shipped email → AfterShip tracking → Google Sheets log. Plus manual returns and chasing bad reviews.`},
+{lab:'Thread reply 3 (optional)',text:`3/ After: the webhook catches the order, normalises the fields, creates the label, sends the email, logs the sheet and checks for VIP orders. Anything unusual gets flagged in Slack.`},
+{lab:'Thread reply 4 (optional)',text:`4/ Want this for your store? Free 20-min strategy call: [your booking link]`}],
+note:'X counts emoji and links as more than one character; the counter follows X’s rules (a link counts as 23).'},
+{id:'facebook',name:'Facebook',use:'Reel: reel-9x16.mp4 · groups and feed: feed-4x5.mp4',limit:63206,blocks:[
+{lab:'Post',text:`Imagine 1,000+ orders a week… and every single one handled by hand. 😩
+
+That's where this Shopify brand was. Their support team was spending 15+ hours a week:
+✅ opening Shopify for each order
+✅ creating shipping labels in Goshippo
+✅ sending shipped emails in Klaviyo
+✅ registering tracking in AfterShip
+✅ logging everything in Google Sheets
+✅ handling returns and chasing bad reviews
+
+So I built them an n8n automation system: 7 workflows, 5 phases, all triggered by one Shopify webhook. Now the team only deals with the exceptions the system flags.
+
+Watch the video to see the real workflow, node by node. 👇
+
+Run an online store and want this for your business? Comment "AUTOMATE" or book a free 20-minute strategy call: [your booking link]
+
+#n8n #automation #ecommerce #shopify #smallbusiness`}]},
+{id:'instagram',name:'Instagram',use:'Reel: reel-9x16.mp4',limit:2200,blocks:[
+{lab:'Caption',text:`Your support team is drowning in manual work. 😮‍💨
+
+This Shopify brand does 1,000+ orders a week, and every order was copy-paste:
+Shopify → Goshippo label → Klaviyo email → AfterShip tracking → Google Sheets.
+
+15+ hours a week. Gone.
+
+I built 7 n8n workflows across 5 phases, all triggered by one Shopify webhook. Now the team only handles the exceptions. ⚡
+
+Save this if you're learning n8n or AI automation for e-commerce. 📌
+
+Want this for your store? Free 20-min strategy call: link in bio.
+
+#n8n #automation #aiautomation #ecommerce #shopify #shopifystore #dtcbrand #nocode #workflowautomation #automationengineer`}]},
+{id:'tiktok',name:'TikTok',use:'reel-9x16.mp4',limit:2200,blocks:[
+{lab:'Caption',text:`1,000+ orders a week, all done by hand 😳 So I automated it with n8n: 7 workflows, 5 phases, one Shopify webhook. Support team now only handles the exceptions. Free strategy call: link in bio 🔗
+
+#n8n #automation #ecommerce #shopify #aiautomation #smallbusiness #techtok #learnontiktok`}]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// X weights: most Latin/punctuation = 1, everything else (emoji, CJK, arrows) = 2, URLs = 23
+const xLen=s=>{const t=s.replace(/https?:\/\/\S+/g,'x'.repeat(23));let n=0;for(const ch of new Intl.Segmenter().segment(t)){const c=ch.segment.codePointAt(0);n+=(c<=0x10ff||(c>=0x2000&&c<=0x200d)||(c>=0x2010&&c<=0x201f)||(c>=0x2032&&c<=0x2037))?1:2}return n};
+const len=s=>[...s].length;
+document.getElementById('nav').innerHTML=P.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
+document.getElementById('list').innerHTML=P.map((p,i)=>`<section id="${p.id}"><div class="head"><h2>${p.name}</h2><span class="use">${esc(p.use)}</span></div>${p.blocks.map((b,j)=>{const n=p.x?xLen(b.text):len(b.text);return `<div class="blk"><div class="bar"><span class="lab">${esc(b.lab)} <span class="cnt${n>p.limit?' over':''}">${n.toLocaleString()} / ${p.limit.toLocaleString()} characters</span></span><button type="button" id="c-${i}-${j}" data-i="${i}" data-j="${j}">Copy</button></div><pre id="t-${i}-${j}">${esc(b.text)}</pre></div>`}).join('')}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</section>`).join('');
+const fallback=(el)=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}return ok};
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=P[b.dataset.i],blk=p.blocks[b.dataset.j],pre=document.getElementById(`t-${b.dataset.i}-${b.dataset.j}`);let ok=false;try{await navigator.clipboard.writeText(blk.text);ok=true}catch(err){ok=fallback(pre)}b.textContent=ok?'Copied':'Text selected: press Ctrl/Cmd+C';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},2200)});
+}
+</script>
+</body>
+</html>
