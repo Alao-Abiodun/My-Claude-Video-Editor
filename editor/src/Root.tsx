@@ -3,6 +3,7 @@ import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import {Main, DURATION} from './Main';
 import {FPS} from './kit';
 import {Order, ORDER_DURATION} from './order/Order';
+import {Reel, REEL_DURATION} from './reel/Reel';
 
 const handle = delayRender('fonts');
 Promise.all(
@@ -17,5 +18,6 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Main" component={Main} durationInFrames={Math.round(DURATION * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="OrderPlaced" component={Order} durationInFrames={Math.round(ORDER_DURATION * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Reel" component={Reel} durationInFrames={Math.round(REEL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

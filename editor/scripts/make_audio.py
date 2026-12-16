@@ -40,8 +40,7 @@ def save(path, x, peak=0.9):
 
 
 # ---------------- music ----------------
-def music(seconds):
-    bpm = 84
+def music(seconds, bpm=84):
     beat = 60 / bpm
     n = int(seconds * SR)
     out = np.zeros(n)
@@ -162,7 +161,7 @@ if __name__ == "__main__":
     out = sys.argv[1]
     secs = float(sys.argv[2])
     os.makedirs(os.path.join(out, "sfx"), exist_ok=True)
-    save(os.path.join(out, "music.wav"), music(secs), 0.8)
+    save(os.path.join(out, "music.wav"), music(secs, float(sys.argv[3]) if len(sys.argv) > 3 else 84), 0.8)
     for name, fn in dict(pop=pop, whoosh=whoosh, thud=thud, tick=tick, slap=slap, hit=hit).items():
         save(os.path.join(out, "sfx", name + ".wav"), fn(), 0.85)
     print("ok")

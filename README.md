@@ -10,6 +10,8 @@ Faceless explainer videos for n8n automations, built in code with [Remotion](htt
   - `src/Main.tsx` – timeline, progress bar, voiceover, ducked music and sound effects.
   - `src/words.json` – corrected word-level transcript (Whisper); `src/speech.json` – speech spans used for ducking.
   - `src/order/` – the Order-Placed video: `Order.tsx` (timeline), `parts.tsx` (workflow map, chapter slides, checklist, trim mapping `o()`), its own `words.json`/`speech.json`.
+  - `src/reel/` – the 9:16 Reel/TikTok cut of Order-Placed: `Reel.tsx` (vertical layout, captions, quick cuts) and `vo.json` (word timings of the sped-up voiceover).
+  - `scripts/make_reel_vo.py` – builds the Reel voiceover: picks phrases, removes pauses, speeds up 1.25× with pitch kept.
   - `scripts/make_audio.py` – generates the original lo-fi music bed and SFX.
 
 ## Render
@@ -30,3 +32,12 @@ npx remotion render src/index.ts OrderPlaced out/order-placed.mp4
 ```
 
 `npx remotion studio src/index.ts` opens a live preview for tweaking timings.
+
+Reel (9:16, ~49 s):
+
+```bash
+python3 scripts/make_reel_vo.py
+python3 scripts/make_audio.py /tmp/mus 50 100 && cp /tmp/mus/music.wav public/music_reel.wav
+npx remotion render src/index.ts Reel out/reel_raw.mp4 --crf=18
+ffmpeg -i out/reel_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 -c:a aac -b:a 192k -movflags +faststart out/order-placed-reel.mp4
+```
