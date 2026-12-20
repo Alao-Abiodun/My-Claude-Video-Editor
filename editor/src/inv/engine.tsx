@@ -13,11 +13,13 @@ import WF from './words_full.json';
 import PS from './pieces_short.json';
 import PM from './pieces_mid.json';
 import PF from './pieces_full.json';
+import WA from './words_ad.json';
+import PA from './pieces_ad.json';
 
-export type Cut = 'short' | 'mid' | 'full';
+export type Cut = 'ad' | 'short' | 'mid' | 'full';
 export type Word = {w: string; s: number; e: number; src: number};
 export type Piece = {src_a: number; src_b: number; out_a: number; out_b: number; tempo: number};
-const DATA: Record<Cut, {W: Word[]; P: Piece[]}> = {short: {W: WS as Word[], P: PS as Piece[]}, mid: {W: WM as Word[], P: PM as Piece[]}, full: {W: WF as Word[], P: PF as Piece[]}};
+const DATA: Record<Cut, {W: Word[]; P: Piece[]}> = {ad: {W: WA as Word[], P: PA as Piece[]}, short: {W: WS as Word[], P: PS as Piece[]}, mid: {W: WM as Word[], P: PM as Piece[]}, full: {W: WF as Word[], P: PF as Piece[]}};
 
 export const F = (t: number) => Math.floor(t * FPS + 1e-6);
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));

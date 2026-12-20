@@ -80,9 +80,10 @@ const Toast: React.FC<{title: string; body: string; w: number}> = ({title, body,
 /* ---------------- scenes ---------------- */
 // H1: the pain, words snapping in as spoken; the payoff alert flashes first (open loop)
 const H1: React.FC<GP> = ({a, b, k}) => {
-  const {lay: l, caps} = useEnv();
+  const {lay: l, caps, T} = useEnv();
   const f = useCurrentFrame();
-  const flash = f < F(2.7);
+  // the 'stay to the end' teaser is for organic posts; an ad goes straight to the pain
+  const flash = f < F(2.7) && T.cut !== 'ad';
   return (
     <Sc a={a} b={b} enter="none">
       <Box gap={30} justify="flex-start">
@@ -540,6 +541,7 @@ const S23: React.FC<GP & {has: Record<string, boolean>}> = ({a, b, k, has}) => {
 // S24: CTA for business owners
 const S24: React.FC<GP & {has: Record<string, boolean>}> = ({a, b, k, has}) => {
   const {k: s} = useL();
+  const ad = useEnv().T.cut === 'ad';
   const f = useCurrentFrame();
   const glow = 0.5 + 0.5 * Math.sin(f / 6);
   return (
@@ -559,7 +561,7 @@ const S24: React.FC<GP & {has: Record<string, boolean>}> = ({a, b, k, has}) => {
           </div>
         </Pop>
         <Pop t={k.solution} from="u"><div style={{fontSize: 38 * s, color: 'rgba(255,255,255,.85)', textAlign: 'center'}}>We design it <b style={{color: '#fff'}}>and build it for you.</b></div></Pop>
-        <Pop t={k.build} from="u"><PillTag text="Follow for more AI automations →" dot={C.o} style={{fontSize: 34 * s}} /></Pop>
+        <Pop t={k.build} from="u"><PillTag text={ad ? 'Tap the button below to book ↓' : 'Follow for more AI automations →'} dot={ad ? C.g : C.o} style={{fontSize: 34 * s}} /></Pop>
       </Box>
     </Sc>
   );

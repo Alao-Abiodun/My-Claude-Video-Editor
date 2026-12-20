@@ -45,9 +45,11 @@ SHORT = [[4.6, 21.5], [28.05, 36.1], [36.2, 40.3], [50.3, 62.8], [64.2, 69.6], [
          [440.4, 443.9], [453.1, 458.3], [601.6, 607.0], [634.05, 636.7], [645.6, 650.9], [657.3, 660.65], [662.1, 664.7], [691.0, 697.95]]
 MID = sorted(SHORT + [[44.2, 49.3], [69.9, 74.7], [108.0, 112.0], [171.3, 176.1], [194.5, 199.8], [241.5, 248.0], [352.9, 358.2],
                       [407.4, 415.7], [478.9, 486.4], [587.1, 599.3]])
-plan = {'full': complement(CUTS), 'mid': MID, 'short': SHORT, 'cuts': [list(c) for c in CUTS]}
+# paid-ad cut (30-45 s): pain -> the system -> what it predicts -> the alert -> results -> book a call
+AD = [[4.6, 21.5], [36.2, 40.3], [262.0, 269.7], [601.6, 607.0], [645.6, 650.9], [657.3, 660.65], [662.1, 664.7], [691.0, 696.95]]
+plan = {'full': complement(CUTS), 'mid': MID, 'short': SHORT, 'ad': AD, 'cuts': [list(c) for c in CUTS]}
 json.dump(plan, open('src/inv/plan.json', 'w'), indent=1)
-for k in ('short', 'mid', 'full'):
+for k in ('ad', 'short', 'mid', 'full'):
     ws = [w for w in A if any(a <= w['s'] < b for a, b in plan[k])]
     print(f'== {k}: {len(ws)} words, ~{sum(w["e"] - w["s"] for w in ws):.0f}s of word audio')
     if k != 'full':
