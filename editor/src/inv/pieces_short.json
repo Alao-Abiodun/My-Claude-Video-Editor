@@ -1,0 +1,308 @@
+[
+{
+"src_a": 4.67,
+"src_b": 8.26,
+"out_a": 0.0,
+"out_b": 2.9917,
+"tempo": 1.2,
+"rate_out": 4.29,
+"text": "most small e -commerce stores restock the same way,"
+},
+{
+"src_a": 9.01,
+"src_b": 12.92,
+"out_a": 3.1917,
+"out_b": 6.45,
+"tempo": 1.2,
+"rate_out": 4.57,
+"text": "whereby someone just glances through the spreadsheets, guesses"
+},
+{
+"src_a": 13.57,
+"src_b": 14.98,
+"out_a": 6.65,
+"out_b": 7.825,
+"tempo": 1.2,
+"rate_out": 4.07,
+"text": "and that is how"
+},
+{
+"src_a": 15.61,
+"src_b": 16.2,
+"out_a": 8.025,
+"out_b": 8.5167,
+"tempo": 1.2,
+"rate_out": 6.67,
+"text": "they end"
+},
+{
+"src_a": 17.61,
+"src_b": 21.56,
+"out_a": 8.7167,
+"out_b": 12.0083,
+"tempo": 1.2,
+"rate_out": 4.84,
+"text": "up selling out of their best product during their busiest work."
+},
+{
+"src_a": 28.03,
+"src_b": 29.08,
+"out_a": 12.2683,
+"out_b": 13.2229,
+"tempo": 1.1,
+"rate_out": 6.71,
+"text": "if any real goods"
+},
+{
+"src_a": 29.93,
+"src_b": 31.62,
+"out_a": 13.4229,
+"out_b": 14.8312,
+"tempo": 1.2,
+"rate_out": 4.11,
+"text": "store has nobody"
+},
+{
+"src_a": 31.97,
+"src_b": 40.24,
+"out_a": 15.0312,
+"out_b": 21.9229,
+"tempo": 1.2,
+"rate_out": 5.97,
+"text": "to check their sales velocity against their leads time for every SKU every day. So I built a system that does it automatically for them."
+},
+{
+"src_a": 50.31,
+"src_b": 52.58,
+"out_a": 22.1829,
+"out_b": 24.0745,
+"tempo": 1.2,
+"rate_out": 2.35,
+"text": "what does this AI"
+},
+{
+"src_a": 52.91,
+"src_b": 53.72,
+"out_a": 24.2745,
+"out_b": 24.9495,
+"tempo": 1.2,
+"rate_out": 6.21,
+"text": "does is to"
+},
+{
+"src_a": 54.09,
+"src_b": 54.88,
+"out_a": 25.1495,
+"out_b": 25.8079,
+"tempo": 1.2,
+"rate_out": 6.43,
+"text": "forecast"
+},
+{
+"src_a": 55.93,
+"src_b": 62.84,
+"out_a": 26.0079,
+"out_b": 31.7662,
+"tempo": 1.2,
+"rate_out": 5.57,
+"text": "the product that's going to go out of sale and also tell us when we are expected to reorder this particular product."
+},
+{
+"src_a": 64.23,
+"src_b": 64.98,
+"out_a": 32.0262,
+"out_b": 32.6512,
+"tempo": 1.2,
+"rate_out": 4.62,
+"text": "first is"
+},
+{
+"src_a": 67.43,
+"src_b": 69.64,
+"out_a": 32.8512,
+"out_b": 34.6929,
+"tempo": 1.2,
+"rate_out": 5.45,
+"text": "we place an order from Shopify."
+},
+{
+"src_a": 231.0,
+"src_b": 234.46,
+"out_a": 34.9529,
+"out_b": 37.8362,
+"tempo": 1.2,
+"rate_out": 4.81,
+"text": "The next workflow, it runs basically every"
+},
+{
+"src_a": 234.83,
+"src_b": 236.24,
+"out_a": 38.0362,
+"out_b": 39.318,
+"tempo": 1.1,
+"rate_out": 6.53,
+"text": "6 a .m. in the morning."
+},
+{
+"src_a": 262.04,
+"src_b": 268.44,
+"out_a": 39.578,
+"out_b": 44.8452,
+"tempo": 1.2,
+"rate_out": 5.03,
+"text": "it's going to reason about exactly when each product is about to run out and when it also needs"
+},
+{
+"src_a": 268.77,
+"src_b": 269.76,
+"out_a": 45.0452,
+"out_b": 45.9452,
+"tempo": 1.1,
+"rate_out": 7.24,
+"text": "to be reordered."
+},
+{
+"src_a": 440.37,
+"src_b": 444.0,
+"out_a": 46.2052,
+"out_b": 49.5052,
+"tempo": 1.1,
+"rate_out": 5.82,
+"text": "The third workflow when the forecast gets written back into the spreadsheet."
+},
+{
+"src_a": 453.07,
+"src_b": 458.36,
+"out_a": 49.7652,
+"out_b": 54.1735,
+"tempo": 1.2,
+"rate_out": 5.93,
+"text": "anything entering the restock window within the next seven days gets visually highlighted."
+},
+{
+"src_a": 601.56,
+"src_b": 603.26,
+"out_a": 54.4335,
+"out_b": 55.979,
+"tempo": 1.1,
+"rate_out": 6.69,
+"text": "if you go to our slack you can see"
+},
+{
+"src_a": 603.61,
+"src_b": 604.14,
+"out_a": 56.179,
+"out_b": 56.6608,
+"tempo": 1.1,
+"rate_out": 7.33,
+"text": "we have"
+},
+{
+"src_a": 604.85,
+"src_b": 607.14,
+"out_a": 56.8608,
+"out_b": 58.7691,
+"tempo": 1.2,
+"rate_out": 5.83,
+"text": "three SKUs entering the restock window."
+},
+{
+"src_a": 634.01,
+"src_b": 635.52,
+"out_a": 59.0291,
+"out_b": 60.2874,
+"tempo": 1.2,
+"rate_out": 6.56,
+"text": "so they don't have to skim through"
+},
+{
+"src_a": 635.85,
+"src_b": 636.82,
+"out_a": 60.4874,
+"out_b": 61.2958,
+"tempo": 1.2,
+"rate_out": 6.49,
+"text": "all the products"
+},
+{
+"src_a": 645.61,
+"src_b": 647.04,
+"out_a": 61.4358,
+"out_b": 62.6274,
+"tempo": 1.2,
+"rate_out": 5.0,
+"text": "it takes out the"
+},
+{
+"src_a": 647.73,
+"src_b": 649.66,
+"out_a": 62.8274,
+"out_b": 64.582,
+"tempo": 1.1,
+"rate_out": 7.12,
+"text": "manual amount of time you are using to"
+},
+{
+"src_a": 650.05,
+"src_b": 650.98,
+"out_a": 64.782,
+"out_b": 65.557,
+"tempo": 1.2,
+"rate_out": 3.43,
+"text": "guesswork"
+},
+{
+"src_a": 657.31,
+"src_b": 659.56,
+"out_a": 65.697,
+"out_b": 67.572,
+"tempo": 1.2,
+"rate_out": 3.56,
+"text": "it helps your team to work"
+},
+{
+"src_a": 659.95,
+"src_b": 660.76,
+"out_a": 67.772,
+"out_b": 68.5083,
+"tempo": 1.1,
+"rate_out": 9.48,
+"text": "effectively"
+},
+{
+"src_a": 662.05,
+"src_b": 663.8,
+"out_a": 68.6483,
+"out_b": 70.1067,
+"tempo": 1.2,
+"rate_out": 4.74,
+"text": "it lets you to gain more"
+},
+{
+"src_a": 664.13,
+"src_b": 664.8,
+"out_a": 70.3067,
+"out_b": 70.865,
+"tempo": 1.2,
+"rate_out": 5.45,
+"text": "revenue"
+},
+{
+"src_a": 690.93,
+"src_b": 693.32,
+"out_a": 71.005,
+"out_b": 72.9967,
+"tempo": 1.2,
+"rate_out": 4.44,
+"text": "You can send it here and we can"
+},
+{
+"src_a": 693.73,
+"src_b": 698.04,
+"out_a": 73.1967,
+"out_b": 76.7883,
+"tempo": 1.2,
+"rate_out": 5.59,
+"text": "help you to draft a solution and view it out for you. Thank you very much."
+}
+]
