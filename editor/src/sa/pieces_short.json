@@ -1,0 +1,422 @@
+[
+{
+"v": "I",
+"src_a": 5.93,
+"src_b": 9.24,
+"out_a": 0.0,
+"out_b": 2.7583,
+"tempo": 1.2,
+"rate_out": 5.84,
+"text": "We have the problem, the customer ask questions, the chatbots,"
+},
+{
+"v": "I",
+"src_a": 9.59,
+"src_b": 12.32,
+"out_a": 2.9583,
+"out_b": 5.2333,
+"tempo": 1.2,
+"rate_out": 5.28,
+"text": "wired straight into a generic LLM and"
+},
+{
+"v": "I",
+"src_a": 13.13,
+"src_b": 16.44,
+"out_a": 5.4333,
+"out_b": 8.1917,
+"tempo": 1.2,
+"rate_out": 5.06,
+"text": "you die guessed and it does not give you a correct"
+},
+{
+"v": "B",
+"src_a": 244.47,
+"src_b": 247.18,
+"out_a": 8.3517,
+"out_b": 10.61,
+"tempo": 1.2,
+"rate_out": 5.32,
+"text": "in a sales conversation a wrong price"
+},
+{
+"v": "B",
+"src_a": 247.53,
+"src_b": 250.4,
+"out_a": 10.81,
+"out_b": 13.4191,
+"tempo": 1.1,
+"rate_out": 4.58,
+"text": "or something made up can cost you a deal"
+},
+{
+"v": "B",
+"src_a": 250.79,
+"src_b": 252.5,
+"out_a": 13.6191,
+"out_b": 15.0441,
+"tempo": 1.2,
+"rate_out": 5.68,
+"text": "and also damage the trust"
+},
+{
+"v": "B",
+"src_a": 253.33,
+"src_b": 254.6,
+"out_a": 15.2441,
+"out_b": 16.3986,
+"tempo": 1.1,
+"rate_out": 7.4,
+"text": "the customer have in you."
+},
+{
+"v": "B",
+"src_a": 47.29,
+"src_b": 48.54,
+"out_a": 16.6986,
+"out_b": 17.7403,
+"tempo": 1.2,
+"rate_out": 4.71,
+"text": "here is an AI"
+},
+{
+"v": "B",
+"src_a": 50.37,
+"src_b": 52.58,
+"out_a": 17.9403,
+"out_b": 19.9494,
+"tempo": 1.1,
+"rate_out": 6.11,
+"text": "Sales Assistant solution that I built"
+},
+{
+"v": "B",
+"src_a": 55.39,
+"src_b": 56.18,
+"out_a": 20.1094,
+"out_b": 20.7677,
+"tempo": 1.2,
+"rate_out": 4.29,
+"text": "here this"
+},
+{
+"v": "B",
+"src_a": 56.83,
+"src_b": 61.84,
+"out_a": 20.9677,
+"out_b": 25.1427,
+"tempo": 1.2,
+"rate_out": 4.77,
+"text": "is sitting inside the real Hubspiote live chat which is called the chat flow. So"
+},
+{
+"v": "B",
+"src_a": 62.19,
+"src_b": 65.18,
+"out_a": 25.3427,
+"out_b": 27.8344,
+"tempo": 1.2,
+"rate_out": 5.65,
+"text": "the chat flow is going to be answering those questions"
+},
+{
+"v": "B",
+"src_a": 65.77,
+"src_b": 68.12,
+"out_a": 28.0344,
+"out_b": 30.1707,
+"tempo": 1.1,
+"rate_out": 6.23,
+"text": "based on the company's actual document"
+},
+{
+"v": "B",
+"src_a": 68.55,
+"src_b": 71.66,
+"out_a": 30.3707,
+"out_b": 32.9624,
+"tempo": 1.2,
+"rate_out": 5.0,
+"text": "and then it knows when to answer to the human"
+},
+{
+"v": "B",
+"src_a": 72.67,
+"src_b": 73.93,
+"out_a": 33.1624,
+"out_b": 34.3079,
+"tempo": 1.1,
+"rate_out": 6.35,
+"text": "intervention without"
+},
+{
+"v": "B",
+"src_a": 255.01,
+"src_b": 269.72,
+"out_a": 34.4679,
+"out_b": 46.7262,
+"tempo": 1.2,
+"rate_out": 5.14,
+"text": "the goal here is not just to add AI to the chart but to give the AI the same real document a woman's sales representation would actually check before answering any of the questions and making an honest answer to that customer."
+},
+{
+"v": "I",
+"src_a": 2.37,
+"src_b": 5.1,
+"out_a": 47.0262,
+"out_b": 49.3012,
+"tempo": 1.2,
+"rate_out": 6.24,
+"text": "So here is the system architecture for this build."
+},
+{
+"v": "I",
+"src_a": 17.41,
+"src_b": 20.14,
+"out_a": 49.6012,
+"out_b": 51.8762,
+"tempo": 1.2,
+"rate_out": 4.32,
+"text": "So we have the first workflow, we have"
+},
+{
+"v": "I",
+"src_a": 23.85,
+"src_b": 34.8,
+"out_a": 52.0362,
+"out_b": 61.1612,
+"tempo": 1.2,
+"rate_out": 5.37,
+"text": "this is the company document and then it speeds into small chunks and then we have the opening and embedding text to vector numbers. Then the Python vector store is going to index and"
+},
+{
+"v": "I",
+"src_a": 35.41,
+"src_b": 36.2,
+"out_a": 61.3612,
+"out_b": 62.0195,
+"tempo": 1.2,
+"rate_out": 4.29,
+"text": "store this"
+},
+{
+"v": "I",
+"src_a": 37.15,
+"src_b": 40.32,
+"out_a": 62.1795,
+"out_b": 64.8212,
+"tempo": 1.2,
+"rate_out": 5.31,
+"text": "Then we have our second part of the workflow, which is"
+},
+{
+"v": "I",
+"src_a": 40.65,
+"src_b": 46.01,
+"out_a": 65.0212,
+"out_b": 69.4879,
+"tempo": 1.2,
+"rate_out": 6.02,
+"text": "the upspot chart, new message, so it's going to be listening to a new message on the upspot chart flow"
+},
+{
+"v": "I",
+"src_a": 71.07,
+"src_b": 72.52,
+"out_a": 69.6479,
+"out_b": 70.8562,
+"tempo": 1.2,
+"rate_out": 5.9,
+"text": "so once we do that then"
+},
+{
+"v": "I",
+"src_a": 73.37,
+"src_b": 75.74,
+"out_a": 71.0562,
+"out_b": 73.0312,
+"tempo": 1.2,
+"rate_out": 5.05,
+"text": "we are going to query the Python"
+},
+{
+"v": "I",
+"src_a": 76.49,
+"src_b": 78.84,
+"out_a": 73.2312,
+"out_b": 75.1895,
+"tempo": 1.2,
+"rate_out": 4.53,
+"text": "to find the top five closest chunks"
+},
+{
+"v": "I",
+"src_a": 79.75,
+"src_b": 80.34,
+"out_a": 75.3895,
+"out_b": 75.8812,
+"tempo": 1.2,
+"rate_out": 6.67,
+"text": "that is"
+},
+{
+"v": "I",
+"src_a": 80.69,
+"src_b": 82.51,
+"out_a": 76.0812,
+"out_b": 77.5979,
+"tempo": 1.2,
+"rate_out": 6.75,
+"text": "similar to the question that was"
+},
+{
+"v": "I",
+"src_a": 94.97,
+"src_b": 97.06,
+"out_a": 77.7579,
+"out_b": 79.6579,
+"tempo": 1.1,
+"rate_out": 5.91,
+"text": "here it's going to use the retrieve context"
+},
+{
+"v": "I",
+"src_a": 97.49,
+"src_b": 98.6,
+"out_a": 79.8579,
+"out_b": 80.7829,
+"tempo": 1.2,
+"rate_out": 5.45,
+"text": "and the questions"
+},
+{
+"v": "I",
+"src_a": 100.39,
+"src_b": 105.62,
+"out_a": 80.9429,
+"out_b": 85.3012,
+"tempo": 1.2,
+"rate_out": 6.0,
+"text": "then it's going to send it to the AI agent, which AI agent we only answered from the context."
+},
+{
+"v": "I",
+"src_a": 106.07,
+"src_b": 107.96,
+"out_a": 85.6012,
+"out_b": 87.3194,
+"tempo": 1.1,
+"rate_out": 6.63,
+"text": "So it's not going to re -invent any"
+},
+{
+"v": "I",
+"src_a": 108.35,
+"src_b": 112.31,
+"out_a": 87.5194,
+"out_b": 90.8194,
+"tempo": 1.2,
+"rate_out": 6.0,
+"text": "or is going to invent any answers apart from the context that our it"
+},
+{
+"v": "B",
+"src_a": 120.69,
+"src_b": 122.14,
+"out_a": 90.9794,
+"out_b": 92.2976,
+"tempo": 1.1,
+"rate_out": 5.41,
+"text": "So, what I will ask is"
+},
+{
+"v": "B",
+"src_a": 122.61,
+"src_b": 124.28,
+"out_a": 92.4976,
+"out_b": 93.8892,
+"tempo": 1.2,
+"rate_out": 4.17,
+"text": "What is included"
+},
+{
+"v": "B",
+"src_a": 131.19,
+"src_b": 132.24,
+"out_a": 94.0492,
+"out_b": 94.9242,
+"tempo": 1.2,
+"rate_out": 5.85,
+"text": "in your growth plan"
+},
+{
+"v": "B",
+"src_a": 150.85,
+"src_b": 152.7,
+"out_a": 95.0842,
+"out_b": 96.6259,
+"tempo": 1.2,
+"rate_out": 6.67,
+"text": "so we are getting the response back"
+},
+{
+"v": "B",
+"src_a": 153.09,
+"src_b": 160.25,
+"out_a": 96.8259,
+"out_b": 102.7926,
+"tempo": 1.2,
+"rate_out": 5.98,
+"text": "saying the gloss brand includes up to 500 active shipment per month and giving us the details the plan offers priority email, chance support"
+},
+{
+"v": "B",
+"src_a": 750.91,
+"src_b": 761.02,
+"out_a": 102.9526,
+"out_b": 111.3776,
+"tempo": 1.2,
+"rate_out": 5.34,
+"text": "if it's true then that means the the context is not well granted enough so instead of replying to the customer is going to alert the human representation on the slack"
+},
+{
+"v": "B",
+"src_a": 761.51,
+"src_b": 765.92,
+"out_a": 111.5776,
+"out_b": 115.2526,
+"tempo": 1.2,
+"rate_out": 6.03,
+"text": "with the full questions so that the human representation can be able to reply"
+},
+{
+"v": "B",
+"src_a": 777.31,
+"src_b": 777.6,
+"out_a": 115.4126,
+"out_b": 115.6542,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "if"
+},
+{
+"v": "B",
+"src_a": 778.79,
+"src_b": 783.36,
+"out_a": 115.8542,
+"out_b": 119.6626,
+"tempo": 1.2,
+"rate_out": 4.7,
+"text": "you want to view this kind of stuff you can let me know so kindly drop"
+},
+{
+"v": "B",
+"src_a": 783.73,
+"src_b": 786.32,
+"out_a": 119.8626,
+"out_b": 122.0209,
+"tempo": 1.2,
+"rate_out": 6.1,
+"text": "your comments and any question you want to ask"
+}
+]

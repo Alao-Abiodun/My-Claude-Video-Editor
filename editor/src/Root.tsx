@@ -7,6 +7,7 @@ import {Reel, REEL_DURATION} from './reel/Reel';
 import {Full, FULL_DURATION} from './full/Full';
 import {MReel, MREEL_DURATION} from './mreel/MReel';
 import {Inv, invDuration} from './inv/Inv';
+import {SA, saDuration} from './sa/SA';
 
 const handle = delayRender('fonts');
 Promise.all(
@@ -30,6 +31,11 @@ export const Root: React.FC = () => (
     <Composition id="InvMidFeed" component={Inv} defaultProps={{cut: 'mid' as const, fmt: 'feed' as const, capsAll: false}} durationInFrames={Math.round(invDuration('mid') * FPS)} fps={FPS} width={1080} height={1350} />
     <Composition id="InvMidFeedCaps" component={Inv} defaultProps={{cut: 'mid' as const, fmt: 'feed' as const, capsAll: true}} durationInFrames={Math.round(invDuration('mid') * FPS)} fps={FPS} width={1080} height={1350} />
     <Composition id="InvFullFeed" component={Inv} defaultProps={{cut: 'full' as const, fmt: 'feed' as const, capsAll: true}} durationInFrames={Math.round(invDuration('full') * FPS)} fps={FPS} width={1080} height={1350} />
+    <Composition id="SaFullFeed" component={SA} defaultProps={{cut: 'full' as const, fmt: 'feed' as const, capsAll: false}} durationInFrames={Math.round(saDuration('full') * FPS)} fps={FPS} width={1080} height={1350} />
+    <Composition id="SaFullFeedCaps" component={SA} defaultProps={{cut: 'full' as const, fmt: 'feed' as const, capsAll: true}} durationInFrames={Math.round(saDuration('full') * FPS)} fps={FPS} width={1080} height={1350} />
+    <Composition id="SaFullReel" component={SA} defaultProps={{cut: 'full' as const, fmt: 'reel' as const, capsAll: false}} durationInFrames={Math.round(saDuration('full') * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="SaShortReel" component={SA} defaultProps={{cut: 'short' as const, fmt: 'reel' as const, capsAll: false}} durationInFrames={Math.round(saDuration('short') * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="SaShortFeed" component={SA} defaultProps={{cut: 'short' as const, fmt: 'feed' as const, capsAll: false}} durationInFrames={Math.round(saDuration('short') * FPS)} fps={FPS} width={1080} height={1350} />
     <Composition id="ReelFull" component={Full} durationInFrames={Math.round(FULL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

@@ -34,6 +34,18 @@ KEEP = [
  # 10 CTA
  ('B', 776.7, 786.2),
 ]
+# the ~2:15 highlight cut (Instagram, Facebook Reel, Twitter): hook -> analogy -> map in one pass -> live answer -> human hand-off -> CTA
+KEEP_SHORT = [
+ ('I', 5.8, 16.4), ('B', 244.5, 254.4),
+ ('B', 47.2, 52.6), ('B', 54.8, 73.9),
+ ('B', 255.0, 269.2),
+ ('I', 2.0, 4.7), ('I', 17.4, 20.4), ('I', 23.9, 36.2), ('I', 37.1, 46.0), ('I', 70.8, 82.4), ('I', 94.9, 98.4), ('I', 100.2, 112.3),
+ ('B', 120.5, 123.9), ('B', 130.5, 131.9), ('B', 150.0, 160.1),
+ ('B', 750.7, 765.9),
+ ('B', 776.7, 786.2),
+]
+CUTS_OF = {'full': None, 'short': None}
+def keep(cut='full'): return KEEP if cut == 'full' else KEEP_SHORT
 # reasons for the bigger removed stretches (source start time -> reason)
 WHY = {
  ('I',0.0):'Moved: this line opens the flow-map scene instead', ('I',2.0):'Moved: opens the flow-map scene',
@@ -66,18 +78,20 @@ WHY = {
 LEN = {'I': 126.06, 'B': 791.27}
 
 def words(src):
-    return json.load(open(f'{SA}/{"intro" if src=="I" else "build"}_whisper.json'))
+    n = 'intro' if src == 'I' else 'build'
+    f = f'{SA}/{n}_al.json'
+    return json.load(open(f if os.path.exists(f) else f'{SA}/{n}_whisper.json'))
 
-def kept_words():
+def kept_words(cut='full'):
     W = {s: words(s) for s in 'IB'}; out = []
-    for i, (s, a, b) in enumerate(KEEP):
+    for i, (s, a, b) in enumerate(keep(cut)):
         ws = [w for w in W[s] if w['s'] >= a - 0.05 and w['s'] < b - 0.02]
         out.append((i, s, a, b, ws))
     return out
 
-def duration(speed=1.2):
+def duration(speed=1.2, cut='full'):
     T = 0; prev = None
-    for i, s, a, b, ws in kept_words():
+    for i, s, a, b, ws in kept_words(cut):
         if prev is not None: T += 0.12
         for j, w in enumerate(ws):
             if j: T += min(max(0, w['s'] - ws[j-1]['e']), 0.25)
@@ -114,5 +128,6 @@ def cuts():
 
 if __name__ == '__main__':
     M, T = timeline()
+    print('short est', round(duration(cut='short'), 1))
     print('pieces', len(KEEP), 'est final', round(T, 1), 's =', f'{int(T//60)}:{int(T%60):02d}')
     for s, a, b, txt, why in cuts(): print(s, f'{a:6.1f}-{b:6.1f}', why, '|', txt[:90])
