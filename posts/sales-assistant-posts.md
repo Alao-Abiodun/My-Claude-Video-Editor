@@ -18,6 +18,8 @@ Before it replies, it reads the company's real price sheets and plan details. As
 
 Full build is on my page if you want to see how it's wired up.
 
+#aiautomation #chatbot #hubspot #smallbusiness #salestips
+
 ## TikTok (full video)
 Full build: an AI sales assistant inside HubSpot chat that answers from the company's real docs and pings a human when it isn't sure 👀 n8n + Pinecone + OpenAI. Stay for the Slack part.
 
@@ -35,6 +37,8 @@ How it works:
 4. If escalate is false, the answer goes back to the chat and gets logged in Slack. If it's true, a sales rep gets alerted on Slack with the full question.
 
 The whole walkthrough is in the video. Happy to answer questions about any of the nodes.
+
+#n8n #aiagents #rag #pinecone #openai #hubspot #automation
 
 ## Twitter / X (2-min cut)
 Generic chatbots guess prices. That costs deals.
