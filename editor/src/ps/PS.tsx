@@ -6,7 +6,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {C, GradText, FPS, Icon} from '../kit';
-import {TL, Cut, V, LAYS, EnvCtx, useL, F, clamp, easeOut, lerp, Pop, HL, Kin, PillTag, Box, Sc, Enter, Caps, Rec, RecCfg, VS} from './engine';
+import {TL, Cut, V, LAYS, EnvCtx, useL, F, clamp, easeOut, lerp, Pop, HL, Kin, PillTag, Box, Sc, Enter, Caps, Rec, RecCfg, VS, useEnv} from './engine';
 import {GridBg, GI, Net, GCard, Plain, Result, Logo, ToolCard, MailPhone, PhaseBar, MiniFlow, PHASES, PICON} from './viz';
 
 type Times = Record<string, number>;
@@ -464,7 +464,7 @@ const CTA: React.FC<GP> = ({a, b, k}) => {
           </div>
         </Pop>
         <Pop t={k.comment} from="u"><PillTag text="Comment or DM me to build yours" dot={C.g} style={{fontSize: 32 * l.k}} /></Pop>
-        <Pop t={k.build} from="u"><PillTag text="Follow for more AI automations →" dot={C.o} style={{fontSize: 32 * l.k}} /></Pop>
+        <Pop t={k.build} from="u">{useEnv().T.cut === 'ad' ? <PillTag text="Tap the button below to book ↓" dot={C.g} style={{fontSize: 32 * l.k}} /> : <PillTag text="Follow for more AI automations →" dot={C.o} style={{fontSize: 32 * l.k}} />}</Pop>
       </Box>
     </Sc>
   );
@@ -764,13 +764,21 @@ const SCENES: Def[] = [
 
 const SCENES_REF = (id: string) => SCENES.find((d) => d.id === id)!;
 let LONG: Def[] | null = null;
+const AD_PLAN = (): Def[] => ['HOOK', 'MAP', 'MAIL1', 'PDF', 'ACCEPT', 'INV', 'PACK', 'CRON', 'SCAN', 'PICK', 'DONE', 'CTA'].map((id) => {
+  const d = SCENES_REF(id);
+  if (id === 'MAIL1') return {...d, phase: 0};
+  if (id === 'PDF') return {...d, phase: 1};
+  if (id === 'ACCEPT') return {...d, times: (T: TL) => ({...d.times!(T), accepted: 9999, twice: 9999})};
+  return d;
+});
+let AD: Def[] | null = null;
 export const TAIL = 2.6;
 type Built = {T: TL; scenes: {d: Def; a: number; b: number; k: Times}[]; dur: number; starts: number[]; done: number; barFrom: number};
 const cache: Partial<Record<Cut, Built>> = {};
 export const build = (cut: Cut): Built => {
   if (cache[cut]) return cache[cut]!;
   const T = new TL(cut);
-  const list = cut === 'long' ? (LONG ??= LONG_PLAN()) : SCENES;
+  const list = cut === 'long' ? (LONG ??= LONG_PLAN()) : cut === 'ad' ? (AD ??= AD_PLAN()) : SCENES;
   const inc = list.map((d) => {
     const first = T.first(d.v, d.from, d.to);
     return first ? {d, first: first.s} : null;

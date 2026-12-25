@@ -133,3 +133,29 @@ Built with n8n, Tally, Monday.com, Airtable, Gmail, Google Calendar and Invoice 
 If your operations still depend on someone remembering the next step, I'd be glad to talk through what this could look like for your business. Book a free call or send me a message.
 
 #automation #n8n #workflowautomation #smallbusiness #realestate #aiautomation
+
+---
+
+# Paid ads (46 s): Property Staging Automation-ads-9x16.mp4 / -ads-4x5.mp4
+
+## Ad variant A · the busywork
+Primary text:
+If you run a staging or styling business, you know how much time goes into typing up leads, sending quotes, chasing replies and remembering pickups.
+
+We build a system that does it for you. Every enquiry gets an instant reply, quotes go out as PDFs, clients accept with one tap, invoices and install dates are created, and when the house sells the pickup crew is sent automatically.
+
+You keep doing the styling. The admin runs itself.
+
+Headline: Your staging business on autopilot
+Description: Free call. We build it for you.
+
+## Ad variant B · the dropped balls
+Primary text:
+Most service businesses don't lose money on the work. They lose it on the follow-up nobody sent and the pickup nobody remembered.
+
+We set up an automation that handles every step from first enquiry to close-out: quotes, follow-ups, invoices, bookings, upsell offers and pickups. Nothing gets missed and nobody has to copy and paste.
+
+Book a free call and we'll show you how it would work for your business.
+
+Headline: Stop chasing quotes and pickups
+Description: Built for staging & styling businesses
