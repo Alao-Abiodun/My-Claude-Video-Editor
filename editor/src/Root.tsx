@@ -8,6 +8,7 @@ import {Full, FULL_DURATION} from './full/Full';
 import {MReel, MREEL_DURATION} from './mreel/MReel';
 import {Inv, invDuration} from './inv/Inv';
 import {SA, saDuration} from './sa/SA';
+import {PS, psDuration} from './ps/PS';
 
 const handle = delayRender('fonts');
 Promise.all(
@@ -36,6 +37,9 @@ export const Root: React.FC = () => (
     <Composition id="SaFullReel" component={SA} defaultProps={{cut: 'full' as const, fmt: 'reel' as const, capsAll: false}} durationInFrames={Math.round(saDuration('full') * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="SaShortReel" component={SA} defaultProps={{cut: 'short' as const, fmt: 'reel' as const, capsAll: false}} durationInFrames={Math.round(saDuration('short') * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="SaShortFeed" component={SA} defaultProps={{cut: 'short' as const, fmt: 'feed' as const, capsAll: false}} durationInFrames={Math.round(saDuration('short') * FPS)} fps={FPS} width={1080} height={1350} />
+    <Composition id="PsReel" component={PS} defaultProps={{cut: 'full' as const, fmt: 'reel' as const, capsAll: false}} durationInFrames={Math.round(psDuration('full') * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="PsFeed" component={PS} defaultProps={{cut: 'full' as const, fmt: 'feed' as const, capsAll: false}} durationInFrames={Math.round(psDuration('full') * FPS)} fps={FPS} width={1080} height={1350} />
+    <Composition id="PsFeedCaps" component={PS} defaultProps={{cut: 'full' as const, fmt: 'feed' as const, capsAll: true}} durationInFrames={Math.round(psDuration('full') * FPS)} fps={FPS} width={1080} height={1350} />
     <Composition id="ReelFull" component={Full} durationInFrames={Math.round(FULL_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );
