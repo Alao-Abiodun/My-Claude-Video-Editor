@@ -516,7 +516,7 @@ const QDEMO = (T: TL): RecCfg => {
   return {
     v: '2', pill: 'Live test · the client\'s inbox', dot: C.g, mini: 1, nodes: [{t: A(483.1), i: 2}],
     cams: [{t: A(483.15), cx: 980, cy: 360, z: 1.0}, {t: A(500.45), cx: 1400, cy: 560, z: 2.7}],
-    rings: [{t: A(483.9), b: B(488.35), x: 560, y: 440, w: 470, h: 75}, {t: A(500.9), b: B(501.75), x: 1500, y: 700, w: 230, h: 60}],
+    rings: [{t: A(500.9), b: B(501.75), x: 1500, y: 700, w: 230, h: 60}],
     chips: [{t: A(483.9), b: B(488.35), text: 'Quote PDF in the client\'s inbox'}, {t: A(500.9), b: B(501.75), text: 'Total worked out ✓'}],
     blurs: [...bl(T, '2', 483, 488.95, [[200, 0, 1100, 110], [560, 125, 560, 50], [140, 190, 330, 598], [560, 255, 220, 45], [560, 455, 200, 65]]), ...bl(T, '2', 500, 501.85, [[560, 0, 700, 110]])],
   };
@@ -527,7 +527,7 @@ const ADEMO = (T: TL): RecCfg => {
     v: '3', pill: 'Live test · client taps Accept', dot: C.g, mini: 2, nodes: [{t: A(261), i: 0}, {t: A(270.1), i: 3}],
     cams: [{t: A(261.05), cx: 640, cy: 300, z: 2.3}, {t: A(270.15), cx: 225, cy: 60, z: 4.0}],
     rings: [{t: A(261.3), b: B(261.95), x: 540, y: 375, w: 210, h: 70}, {t: A(270.4), b: B(272.85), x: 5, y: 15, w: 380, h: 45}],
-    chips: [{t: A(270.4), b: B(272.85), text: 'Client + agent emailed ✓'}],
+    chips: [{t: A(261.3), b: B(261.95), text: 'Client taps Accept'}],
     blurs: bl(T, '3', 261, 261.9, [[240, 50, 600, 100], [550, 185, 500, 45], [160, 240, 360, 170], [530, 305, 160, 45], [530, 480, 140, 55]]),
   };
 };
