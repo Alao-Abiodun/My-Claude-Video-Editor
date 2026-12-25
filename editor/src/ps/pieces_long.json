@@ -1,0 +1,1292 @@
+[
+{
+"v": "1",
+"src_a": 1.81,
+"src_b": 6.52,
+"out_a": 0.0,
+"out_b": 4.2818,
+"tempo": 1.1,
+"rate_out": 8.59,
+"text": "So today I'm going to be showing us an automation workflow system that I built for the property staging and styling business."
+},
+{
+"v": "1",
+"src_a": 6.85,
+"src_b": 7.84,
+"out_a": 4.5818,
+"out_b": 5.4818,
+"tempo": 1.1,
+"rate_out": 7.24,
+"text": "So they're looking at"
+},
+{
+"v": "1",
+"src_a": 8.71,
+"src_b": 12.04,
+"out_a": 5.6818,
+"out_b": 8.4568,
+"tempo": 1.2,
+"rate_out": 5.81,
+"text": "automating their operational system end -to -end"
+},
+{
+"v": "5",
+"src_a": 501.44,
+"src_b": 507.94,
+"out_a": 8.6168,
+"out_b": 14.5259,
+"tempo": 1.1,
+"rate_out": 8.01,
+"text": "property staging and home styling company which basically provides staging and styling services to help homeowners and real estate agents present properties for sale"
+},
+{
+"v": "1",
+"src_a": 13.03,
+"src_b": 13.44,
+"out_a": 14.6859,
+"out_b": 15.0276,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "this"
+},
+{
+"v": "1",
+"src_a": 13.77,
+"src_b": 15.26,
+"out_a": 15.2276,
+"out_b": 16.5821,
+"tempo": 1.1,
+"rate_out": 9.6,
+"text": "workflow is going to be in different phase."
+},
+{
+"v": "1",
+"src_a": 15.37,
+"src_b": 26.5,
+"out_a": 16.8821,
+"out_b": 26.1571,
+"tempo": 1.2,
+"rate_out": 6.06,
+"text": "So we're going to start with the first phase, which is the lead capture. Lead capturing is you want to get data from leads, people who are interested in your business and want to patronize you so here we have the lead capture"
+},
+{
+"v": "1",
+"src_a": 33.81,
+"src_b": 35.19,
+"out_a": 26.3171,
+"out_b": 27.4671,
+"tempo": 1.2,
+"rate_out": 5.9,
+"text": "our tally trigger node"
+},
+{
+"v": "1",
+"src_a": 41.11,
+"src_b": 42.17,
+"out_a": 27.6271,
+"out_b": 28.5908,
+"tempo": 1.1,
+"rate_out": 11.22,
+"text": "when the tally form has been submitted"
+},
+{
+"v": "1",
+"src_a": 43.71,
+"src_b": 49.26,
+"out_a": 28.7508,
+"out_b": 33.3758,
+"tempo": 1.2,
+"rate_out": 6.99,
+"text": "so this sets field node is going to it's going to structure our data so here this is how the data is going to be coming when"
+},
+{
+"v": "1",
+"src_a": 49.95,
+"src_b": 50.6,
+"out_a": 33.5758,
+"out_b": 34.1667,
+"tempo": 1.1,
+"rate_out": 7.86,
+"text": "we submit"
+},
+{
+"v": "1",
+"src_a": 64.58,
+"src_b": 66.3,
+"out_a": 34.3267,
+"out_b": 35.8903,
+"tempo": 1.1,
+"rate_out": 7.24,
+"text": "so monday .com is our crm database"
+},
+{
+"v": "1",
+"src_a": 72.18,
+"src_b": 76.55,
+"out_a": 36.0503,
+"out_b": 39.692,
+"tempo": 1.2,
+"rate_out": 6.98,
+"text": "just to check for duplicates so we don't want to allow multiple items to be sent at a go"
+},
+{
+"v": "1",
+"src_a": 83.06,
+"src_b": 86.68,
+"out_a": 39.852,
+"out_b": 42.8686,
+"tempo": 1.2,
+"rate_out": 5.2,
+"text": "so it's going to just create it once and then update afterwards"
+},
+{
+"v": "1",
+"src_a": 86.71,
+"src_b": 92.05,
+"out_a": 43.0286,
+"out_b": 47.8832,
+"tempo": 1.1,
+"rate_out": 8.56,
+"text": "so after that we go to our if check statement this if check statement is to check in the item exist if it doesn't exist it's go to the create item"
+},
+{
+"v": "1",
+"src_a": 102.29,
+"src_b": 106.99,
+"out_a": 48.0432,
+"out_b": 52.3159,
+"tempo": 1.1,
+"rate_out": 7.59,
+"text": "so it's going to update the data using the item ID which is the item that already exist in the Monday .com here."
+},
+{
+"v": "1",
+"src_a": 111.97,
+"src_b": 119.76,
+"out_a": 52.6159,
+"out_b": 59.1076,
+"tempo": 1.2,
+"rate_out": 6.83,
+"text": "So once we do that, we send an email to the office. So here we have the office email and then we stop the operation, which means no operation and do nothing."
+},
+{
+"v": "1",
+"src_a": 131.57,
+"src_b": 141.08,
+"out_a": 59.4076,
+"out_b": 67.3326,
+"tempo": 1.2,
+"rate_out": 7.24,
+"text": "And then we have, so after that, after it's in the item in the Monday .com board, which is the lead board, we are sending an email to the office with the newly details and also sending an auto reply to the client."
+},
+{
+"v": "1",
+"src_a": 174.07,
+"src_b": 180.8,
+"out_a": 67.6326,
+"out_b": 73.7508,
+"tempo": 1.1,
+"rate_out": 7.11,
+"text": "So here, it's going to send to the styling team or it's going to send to the renovation and styling team together, or it's going to send it to the renovation team."
+},
+{
+"v": "1",
+"src_a": 270.82,
+"src_b": 273.26,
+"out_a": 74.0508,
+"out_b": 76.269,
+"tempo": 1.1,
+"rate_out": 9.33,
+"text": "so once we click on submit you will see our workflow is already running"
+},
+{
+"v": "1",
+"src_a": 280.13,
+"src_b": 284.58,
+"out_a": 76.429,
+"out_b": 80.1373,
+"tempo": 1.2,
+"rate_out": 6.26,
+"text": "so it's going to create the item now it's sending the email to both office and our clients"
+},
+{
+"v": "1",
+"src_a": 392.45,
+"src_b": 395.9,
+"out_a": 80.2973,
+"out_b": 83.4336,
+"tempo": 1.1,
+"rate_out": 8.54,
+"text": "and we also have our error logger so basically to capture any error that's occur."
+},
+{
+"v": "2",
+"src_a": 51.61,
+"src_b": 53.44,
+"out_a": 83.7336,
+"out_b": 85.2586,
+"tempo": 1.2,
+"rate_out": 5.25,
+"text": "So this code to build is to"
+},
+{
+"v": "2",
+"src_a": 54.01,
+"src_b": 56.56,
+"out_a": 85.4586,
+"out_b": 87.5836,
+"tempo": 1.2,
+"rate_out": 6.21,
+"text": "let the styling team to build, let's say the team goes"
+},
+{
+"v": "2",
+"src_a": 57.05,
+"src_b": 62.38,
+"out_a": 87.7836,
+"out_b": 92.2253,
+"tempo": 1.2,
+"rate_out": 7.29,
+"text": "to the apartment to check the bedroom, to lease the coat of the bedroom, the items, the add -ons, and some of the other things."
+},
+{
+"v": "2",
+"src_a": 77.81,
+"src_b": 84.18,
+"out_a": 92.5253,
+"out_b": 97.8336,
+"tempo": 1.2,
+"rate_out": 5.28,
+"text": "So this coat build form is actually, the link is added to the email that was sent to the styling team. So"
+},
+{
+"v": "2",
+"src_a": 85.93,
+"src_b": 86.79,
+"out_a": 97.9936,
+"out_b": 98.7755,
+"tempo": 1.1,
+"rate_out": 8.92,
+"text": "We also include the"
+},
+{
+"v": "2",
+"src_a": 87.11,
+"src_b": 89.16,
+"out_a": 98.9355,
+"out_b": 100.6438,
+"tempo": 1.2,
+"rate_out": 7.25,
+"text": "the item ID of this particular lead."
+},
+{
+"v": "2",
+"src_a": 116.59,
+"src_b": 121.41,
+"out_a": 100.9438,
+"out_b": 104.9605,
+"tempo": 1.2,
+"rate_out": 7.37,
+"text": "So their ID is hidden because you can make the form, you can make some particular field hidden entirely form."
+},
+{
+"v": "2",
+"src_a": 144.33,
+"src_b": 156.52,
+"out_a": 105.2605,
+"out_b": 115.4188,
+"tempo": 1.2,
+"rate_out": 6.62,
+"text": "So here we have the details of what they are going to fill to confirm does this property have its test and also how many rooms are included so it's going to put how many rooms so depending on the room that you put here if you put two it's going to show just two"
+},
+{
+"v": "2",
+"src_a": 157.05,
+"src_b": 157.4,
+"out_a": 115.6188,
+"out_b": 115.9105,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "room"
+},
+{
+"v": "2",
+"src_a": 179.37,
+"src_b": 179.98,
+"out_a": 116.0705,
+"out_b": 116.5788,
+"tempo": 1.2,
+"rate_out": 6.32,
+"text": "And these"
+},
+{
+"v": "2",
+"src_a": 180.43,
+"src_b": 188.3,
+"out_a": 116.7788,
+"out_b": 123.3371,
+"tempo": 1.2,
+"rate_out": 6.6,
+"text": "are the item and also the bespoke item. And also there are some add -ons. You might want to add some add -ons. So here is the add -ons. So I decided to pick this."
+},
+{
+"v": "2",
+"src_a": 195.19,
+"src_b": 200.62,
+"out_a": 123.6371,
+"out_b": 128.5735,
+"tempo": 1.1,
+"rate_out": 7.19,
+"text": "So this tally trigger, we pick it up and it's going to now, we are formatting that data because the way the data is going to come"
+},
+{
+"v": "2",
+"src_a": 201.47,
+"src_b": 202.04,
+"out_a": 128.7735,
+"out_b": 129.2917,
+"tempo": 1.1,
+"rate_out": 9.71,
+"text": "will not be"
+},
+{
+"v": "2",
+"src_a": 202.37,
+"src_b": 209.55,
+"out_a": 129.4917,
+"out_b": 135.475,
+"tempo": 1.2,
+"rate_out": 6.42,
+"text": "so friendly. So we are going to format it in a more data structure way. So once we format the data, so here I'm going to prepare the PDF data."
+},
+{
+"v": "2",
+"src_a": 218.07,
+"src_b": 220.24,
+"out_a": 135.775,
+"out_b": 137.5833,
+"tempo": 1.2,
+"rate_out": 4.33,
+"text": "So once we do that, here is,"
+},
+{
+"v": "2",
+"src_a": 220.89,
+"src_b": 222.96,
+"out_a": 137.7833,
+"out_b": 139.6651,
+"tempo": 1.1,
+"rate_out": 7.77,
+"text": "because I'm using a PDF generator API."
+},
+{
+"v": "2",
+"src_a": 227.26,
+"src_b": 231.36,
+"out_a": 139.9651,
+"out_b": 143.6924,
+"tempo": 1.1,
+"rate_out": 8.18,
+"text": "So for every run that's going to run, we are going to be generating a new token for that particular"
+},
+{
+"v": "2",
+"src_a": 231.89,
+"src_b": 232.52,
+"out_a": 143.8924,
+"out_b": 144.4174,
+"tempo": 1.2,
+"rate_out": 6.0,
+"text": "workflow"
+},
+{
+"v": "2",
+"src_a": 232.93,
+"src_b": 233.62,
+"out_a": 144.6174,
+"out_b": 145.2447,
+"tempo": 1.1,
+"rate_out": 9.57,
+"text": "that is running."
+},
+{
+"v": "2",
+"src_a": 272.91,
+"src_b": 274.7,
+"out_a": 145.5447,
+"out_b": 147.172,
+"tempo": 1.1,
+"rate_out": 7.05,
+"text": "we're going to email that code to the clients"
+},
+{
+"v": "2",
+"src_a": 294.13,
+"src_b": 296.18,
+"out_a": 147.332,
+"out_b": 149.1956,
+"tempo": 1.1,
+"rate_out": 7.86,
+"text": "So we are going to update the status to code sent."
+},
+{
+"v": "2",
+"src_a": 307.31,
+"src_b": 309.88,
+"out_a": 149.4956,
+"out_b": 151.6373,
+"tempo": 1.2,
+"rate_out": 5.13,
+"text": "So because Monday .com does not have the"
+},
+{
+"v": "2",
+"src_a": 310.27,
+"src_b": 315.0,
+"out_a": 151.8373,
+"out_b": 156.1373,
+"tempo": 1.1,
+"rate_out": 7.09,
+"text": "native node, so I'm going to, I'm using the API here. So I'm using the API to call the file. After that, I"
+},
+{
+"v": "2",
+"src_a": 315.83,
+"src_b": 320.08,
+"out_a": 156.3373,
+"out_b": 159.8789,
+"tempo": 1.2,
+"rate_out": 5.97,
+"text": "call the form data, I use the GraphQL mutation to add the file to the column."
+},
+{
+"v": "2",
+"src_a": 320.15,
+"src_b": 321.08,
+"out_a": 160.1789,
+"out_b": 161.0244,
+"tempo": 1.1,
+"rate_out": 7.86,
+"text": "So once I do that,"
+},
+{
+"v": "2",
+"src_a": 321.95,
+"src_b": 329.34,
+"out_a": 161.2244,
+"out_b": 167.3827,
+"tempo": 1.2,
+"rate_out": 6.7,
+"text": "then we move to the other node, which is the create followup task. So here basically is to create a followup task in the model .com, so we have it here."
+},
+{
+"v": "2",
+"src_a": 343.83,
+"src_b": 348.8,
+"out_a": 167.6827,
+"out_b": 171.8244,
+"tempo": 1.2,
+"rate_out": 5.82,
+"text": "So we generate an event because this follow -up will be due for 24 hours to 48 hours."
+},
+{
+"v": "2",
+"src_a": 355.71,
+"src_b": 360.5,
+"out_a": 172.1244,
+"out_b": 176.1161,
+"tempo": 1.2,
+"rate_out": 6.84,
+"text": "So after that, then we split that two events, which is the 24 hours and the 48 hours, then we split it to have"
+},
+{
+"v": "2",
+"src_a": 360.87,
+"src_b": 366.4,
+"out_a": 176.3161,
+"out_b": 181.3433,
+"tempo": 1.1,
+"rate_out": 6.85,
+"text": "each of the events as a single item. So once we have that, then each of that event is going to be created inside the calendar."
+},
+{
+"v": "2",
+"src_a": 483.23,
+"src_b": 489.12,
+"out_a": 181.6433,
+"out_b": 186.5517,
+"tempo": 1.2,
+"rate_out": 5.51,
+"text": "So here is the code that was sent to PDF. to the client after the styling team have filled out the code form"
+},
+{
+"v": "2",
+"src_a": 500.53,
+"src_b": 502.04,
+"out_a": 186.7117,
+"out_b": 188.0844,
+"tempo": 1.1,
+"rate_out": 7.73,
+"text": "and it's give us the total amount"
+},
+{
+"v": "3",
+"src_a": 94.07,
+"src_b": 101.8,
+"out_a": 188.2444,
+"out_b": 194.6861,
+"tempo": 1.2,
+"rate_out": 5.76,
+"text": "So this third workflow is when they have got in the codes. So they have got in the codes and they decided to proceed with the codes. So here,"
+},
+{
+"v": "3",
+"src_a": 102.87,
+"src_b": 109.38,
+"out_a": 194.8861,
+"out_b": 200.3111,
+"tempo": 1.2,
+"rate_out": 7.26,
+"text": "so once they got the codes, So here is the codes PDF, I want to get the codes and then we have the button here, either to accept or to decline."
+},
+{
+"v": "3",
+"src_a": 119.56,
+"src_b": 120.64,
+"out_a": 200.6111,
+"out_b": 201.5929,
+"tempo": 1.1,
+"rate_out": 8.75,
+"text": "So this is the accept flow."
+},
+{
+"v": "3",
+"src_a": 121.43,
+"src_b": 125.96,
+"out_a": 201.8929,
+"out_b": 205.6679,
+"tempo": 1.2,
+"rate_out": 6.98,
+"text": "The accept flow here is going to trigger the request. Once it triggered, it's going to get the record."
+},
+{
+"v": "3",
+"src_a": 135.33,
+"src_b": 138.72,
+"out_a": 205.9679,
+"out_b": 209.0497,
+"tempo": 1.1,
+"rate_out": 9.05,
+"text": "to check if that particular code has been accepted before so we don't want to accept the code twice"
+},
+{
+"v": "3",
+"src_a": 163.97,
+"src_b": 170.2,
+"out_a": 209.2097,
+"out_b": 214.8733,
+"tempo": 1.1,
+"rate_out": 7.7,
+"text": "So Ninja Invoice, you can use it to create a client and invoice for the client. So once the client does not exist, you need to create a client and then create an invoice for that client."
+},
+{
+"v": "3",
+"src_a": 170.39,
+"src_b": 172.36,
+"out_a": 215.1733,
+"out_b": 216.815,
+"tempo": 1.2,
+"rate_out": 4.83,
+"text": "Now we go to here, here it's"
+},
+{
+"v": "3",
+"src_a": 173.29,
+"src_b": 174.06,
+"out_a": 217.015,
+"out_b": 217.715,
+"tempo": 1.1,
+"rate_out": 8.15,
+"text": "going to update"
+},
+{
+"v": "3",
+"src_a": 174.51,
+"src_b": 179.76,
+"out_a": 217.915,
+"out_b": 222.29,
+"tempo": 1.2,
+"rate_out": 6.45,
+"text": "the credentials to the date that was accepted with the coach total and also the status to accept it."
+},
+{
+"v": "3",
+"src_a": 193.78,
+"src_b": 196.0,
+"out_a": 222.59,
+"out_b": 224.6082,
+"tempo": 1.1,
+"rate_out": 8.17,
+"text": "we delete the event that was created for the follow -up"
+},
+{
+"v": "3",
+"src_a": 197.41,
+"src_b": 199.06,
+"out_a": 224.7682,
+"out_b": 226.2682,
+"tempo": 1.1,
+"rate_out": 10.07,
+"text": "We send the form to the client and also the agent."
+},
+{
+"v": "3",
+"src_a": 199.15,
+"src_b": 200.24,
+"out_a": 226.5682,
+"out_b": 227.4765,
+"tempo": 1.2,
+"rate_out": 4.19,
+"text": "So this form"
+},
+{
+"v": "3",
+"src_a": 200.75,
+"src_b": 207.16,
+"out_a": 227.6765,
+"out_b": 233.0182,
+"tempo": 1.2,
+"rate_out": 6.6,
+"text": "Contains of the access and the logistic form to the property for the styling create to have access to show in case they want To start"
+},
+{
+"v": "3",
+"src_a": 260.93,
+"src_b": 262.14,
+"out_a": 233.1782,
+"out_b": 234.2782,
+"tempo": 1.1,
+"rate_out": 8.98,
+"text": "so I'm going to click on accept"
+},
+{
+"v": "3",
+"src_a": 270.29,
+"src_b": 273.22,
+"out_a": 234.4382,
+"out_b": 236.8799,
+"tempo": 1.2,
+"rate_out": 6.22,
+"text": "email sent successfully to both the clients and agent."
+},
+{
+"v": "3",
+"src_a": 273.95,
+"src_b": 274.32,
+"out_a": 237.1799,
+"out_b": 237.4882,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "So,"
+},
+{
+"v": "3",
+"src_a": 275.29,
+"src_b": 277.74,
+"out_a": 237.6882,
+"out_b": 239.7299,
+"tempo": 1.2,
+"rate_out": 6.49,
+"text": "once we do that, we see our workflow, which has run."
+},
+{
+"v": "3",
+"src_a": 280.37,
+"src_b": 283.32,
+"out_a": 240.0299,
+"out_b": 242.4882,
+"tempo": 1.2,
+"rate_out": 5.29,
+"text": "So here, the client exists. So the client exists, and"
+},
+{
+"v": "3",
+"src_a": 283.85,
+"src_b": 292.3,
+"out_a": 242.6882,
+"out_b": 250.37,
+"tempo": 1.1,
+"rate_out": 7.36,
+"text": "it just proceeded to create an invoice. It updated the record, it updated the code flow, and it deleted the event. Then it sent the form of the access and logistic form to the client, and then responds back with"
+},
+{
+"v": "3",
+"src_a": 292.65,
+"src_b": 293.56,
+"out_a": 250.57,
+"out_b": 251.3283,
+"tempo": 1.2,
+"rate_out": 5.29,
+"text": "our web book."
+},
+{
+"v": "3",
+"src_a": 428.5,
+"src_b": 430.54,
+"out_a": 251.6283,
+"out_b": 253.4829,
+"tempo": 1.1,
+"rate_out": 7.77,
+"text": "here we are sending an email of the packing list."
+},
+{
+"v": "3",
+"src_a": 447.15,
+"src_b": 449.26,
+"out_a": 253.7829,
+"out_b": 255.7011,
+"tempo": 1.1,
+"rate_out": 7.02,
+"text": "So an event is going to be created for the"
+},
+{
+"v": "3",
+"src_a": 449.59,
+"src_b": 451.05,
+"out_a": 255.9011,
+"out_b": 257.1177,
+"tempo": 1.2,
+"rate_out": 4.29,
+"text": "installation date."
+},
+{
+"v": "4",
+"src_a": 97.94,
+"src_b": 99.6,
+"out_a": 257.4177,
+"out_b": 258.9268,
+"tempo": 1.1,
+"rate_out": 11.89,
+"text": "So this trigger is going to be running every nine a .m."
+},
+{
+"v": "4",
+"src_a": 105.42,
+"src_b": 107.38,
+"out_a": 259.2268,
+"out_b": 261.0086,
+"tempo": 1.1,
+"rate_out": 9.48,
+"text": "it's going to check any job that has been done after 24 hours"
+},
+{
+"v": "4",
+"src_a": 107.45,
+"src_b": 110.56,
+"out_a": 261.1686,
+"out_b": 263.9959,
+"tempo": 1.1,
+"rate_out": 6.87,
+"text": "and then it's going to send an email to the client to congratulate them"
+},
+{
+"v": "4",
+"src_a": 116.16,
+"src_b": 116.44,
+"out_a": 264.1559,
+"out_b": 264.3892,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "then"
+},
+{
+"v": "4",
+"src_a": 116.93,
+"src_b": 118.39,
+"out_a": 264.5892,
+"out_b": 265.8059,
+"tempo": 1.2,
+"rate_out": 6.67,
+"text": "offer them a new campaign"
+},
+{
+"v": "4",
+"src_a": 165.82,
+"src_b": 166.44,
+"out_a": 265.9659,
+"out_b": 266.5296,
+"tempo": 1.1,
+"rate_out": 10.0,
+"text": "we don't want to"
+},
+{
+"v": "4",
+"src_a": 166.81,
+"src_b": 168.9,
+"out_a": 266.7296,
+"out_b": 268.4712,
+"tempo": 1.2,
+"rate_out": 5.16,
+"text": "keep sending email to the client"
+},
+{
+"v": "4",
+"src_a": 174.67,
+"src_b": 176.9,
+"out_a": 268.6312,
+"out_b": 270.6585,
+"tempo": 1.1,
+"rate_out": 7.15,
+"text": "So we decided to keep track of this upsell sent."
+},
+{
+"v": "4",
+"src_a": 182.67,
+"src_b": 184.87,
+"out_a": 270.9585,
+"out_b": 272.9585,
+"tempo": 1.1,
+"rate_out": 8.3,
+"text": "So once it has been sent before, it's not going to be sent again."
+},
+{
+"v": "4",
+"src_a": 281.93,
+"src_b": 283.1,
+"out_a": 273.2585,
+"out_b": 274.3221,
+"tempo": 1.1,
+"rate_out": 9.36,
+"text": "So I'm going to click this button."
+},
+{
+"v": "4",
+"src_a": 284.02,
+"src_b": 285.1,
+"out_a": 274.6221,
+"out_b": 275.6039,
+"tempo": 1.1,
+"rate_out": 10.23,
+"text": "it's going to take me to a form."
+},
+{
+"v": "4",
+"src_a": 322.61,
+"src_b": 324.78,
+"out_a": 275.9039,
+"out_b": 277.7123,
+"tempo": 1.2,
+"rate_out": 4.95,
+"text": "So once we submit this form, this"
+},
+{
+"v": "4",
+"src_a": 325.27,
+"src_b": 334.24,
+"out_a": 277.9123,
+"out_b": 286.0668,
+"tempo": 1.1,
+"rate_out": 9.06,
+"text": "particular workflow is going to trigger. So it's saying that what the data comes in, when the client is interested in the upsell offer and click one of the upsell services. So once you click on the upsell services and submit the form, the data is going to be picked here."
+},
+{
+"v": "4",
+"src_a": 398.65,
+"src_b": 402.26,
+"out_a": 286.3668,
+"out_b": 289.6486,
+"tempo": 1.1,
+"rate_out": 6.83,
+"text": "So what is a preferred date? That means we are going to send a calendar and we"
+},
+{
+"v": "4",
+"src_a": 402.77,
+"src_b": 412.86,
+"out_a": 289.8486,
+"out_b": 298.257,
+"tempo": 1.2,
+"rate_out": 6.94,
+"text": "are going to create a calendar with a preferred date and we are going to notify the operational team about the services that was selected by the client. But if there is no preferred date, we are going to send,"
+},
+{
+"v": "4",
+"src_a": 413.31,
+"src_b": 416.91,
+"out_a": 298.457,
+"out_b": 301.7297,
+"tempo": 1.1,
+"rate_out": 7.63,
+"text": "we are not going to do anything, but we just send an email to the operational team"
+},
+{
+"v": "4",
+"src_a": 510.15,
+"src_b": 514.24,
+"out_a": 301.8897,
+"out_b": 305.6079,
+"tempo": 1.1,
+"rate_out": 8.55,
+"text": "Now, because there is a preferred date that user selected, that is why it's created a calendar event for the"
+},
+{
+"v": "4",
+"src_a": 515.09,
+"src_b": 515.53,
+"out_a": 305.8079,
+"out_b": 306.1746,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "client"
+},
+{
+"v": "4",
+"src_a": 515.49,
+"src_b": 516.08,
+"out_a": 306.3346,
+"out_b": 306.8709,
+"tempo": 1.1,
+"rate_out": 9.17,
+"text": "and also"
+},
+{
+"v": "4",
+"src_a": 516.59,
+"src_b": 518.62,
+"out_a": 307.0709,
+"out_b": 308.7626,
+"tempo": 1.2,
+"rate_out": 6.67,
+"text": "emailed the operational team"
+},
+{
+"v": "4",
+"src_a": 534.41,
+"src_b": 534.72,
+"out_a": 308.9226,
+"out_b": 309.1809,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "and"
+},
+{
+"v": "4",
+"src_a": 535.07,
+"src_b": 536.82,
+"out_a": 309.3809,
+"out_b": 310.9718,
+"tempo": 1.1,
+"rate_out": 10.13,
+"text": "the upsell invoice has been created and sent to the client."
+},
+{
+"v": "5",
+"src_a": 23.95,
+"src_b": 29.06,
+"out_a": 311.2718,
+"out_b": 315.9173,
+"tempo": 1.1,
+"rate_out": 7.21,
+"text": "Here this is going to be a listing scanner that help us to scan through the listing URL provided at the first phase of this project."
+},
+{
+"v": "5",
+"src_a": 38.35,
+"src_b": 41.83,
+"out_a": 316.2173,
+"out_b": 319.1173,
+"tempo": 1.2,
+"rate_out": 6.71,
+"text": "this listing scanner, this scheduler is going to run and check the listing URL"
+},
+{
+"v": "5",
+"src_a": 50.41,
+"src_b": 58.34,
+"out_a": 319.2773,
+"out_b": 326.4864,
+"tempo": 1.1,
+"rate_out": 8.57,
+"text": "So through that, we are able to know the status of that URL if it's currently on alpha, sold, expired, unknown, or the particular property is listed. So with this now, we are going to know if the particular property is sold."
+},
+{
+"v": "5",
+"src_a": 60.97,
+"src_b": 63.3,
+"out_a": 326.7864,
+"out_b": 328.9046,
+"tempo": 1.1,
+"rate_out": 6.81,
+"text": "once it's sold, it's going to update the status to sold."
+},
+{
+"v": "5",
+"src_a": 74.02,
+"src_b": 74.38,
+"out_a": 329.2046,
+"out_b": 329.5046,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "have"
+},
+{
+"v": "5",
+"src_a": 74.73,
+"src_b": 79.45,
+"out_a": 329.7046,
+"out_b": 333.6379,
+"tempo": 1.2,
+"rate_out": 6.29,
+"text": "our phase five workflow. This phase five workflow is basically based on pickup and then close out."
+},
+{
+"v": "5",
+"src_a": 91.32,
+"src_b": 103.6,
+"out_a": 333.9379,
+"out_b": 345.1015,
+"tempo": 1.1,
+"rate_out": 7.53,
+"text": "We have three workflows. So the first workflow in this space five is what pickup initiated. So when the listing scanner scanned the, the listing property that was put up for sale, this scanner now is going to trigger every hour to check the status of each listing property that was provided, to check if the status has been sold."
+},
+{
+"v": "5",
+"src_a": 110.61,
+"src_b": 117.99,
+"out_a": 345.4015,
+"out_b": 352.1106,
+"tempo": 1.1,
+"rate_out": 7.71,
+"text": "So once it's done that, we are getting the record. So we want to find this record by what the list is because it is sold and also we want to ensure that the pickup has not been initiated before."
+},
+{
+"v": "5",
+"src_a": 134.24,
+"src_b": 141.72,
+"out_a": 352.4106,
+"out_b": 359.2106,
+"tempo": 1.1,
+"rate_out": 8.29,
+"text": "send a congratulation message to the clients and also to the agents to tell them on the successful sale of this particular property and then inform them the pickup will be scheduled in a later run."
+},
+{
+"v": "5",
+"src_a": 144.49,
+"src_b": 147.34,
+"out_a": 359.5106,
+"out_b": 362.1015,
+"tempo": 1.1,
+"rate_out": 8.82,
+"text": "we send the pickup briefing to the operational team or let's say the truck team"
+},
+{
+"v": "5",
+"src_a": 160.67,
+"src_b": 167.31,
+"out_a": 362.2615,
+"out_b": 368.2979,
+"tempo": 1.1,
+"rate_out": 8.91,
+"text": "Now which we set the pickup initiated to true we set we also had the timestamp and the date of when the pickup was initiated and we changed the status to what pickup has been scheduled."
+},
+{
+"v": "5",
+"src_a": 181.1,
+"src_b": 182.36,
+"out_a": 368.5979,
+"out_b": 369.6479,
+"tempo": 1.2,
+"rate_out": 6.92,
+"text": "This next workflow is now,"
+},
+{
+"v": "5",
+"src_a": 182.87,
+"src_b": 183.62,
+"out_a": 369.8479,
+"out_b": 370.4729,
+"tempo": 1.2,
+"rate_out": 6.92,
+"text": "this is when"
+},
+{
+"v": "5",
+"src_a": 184.01,
+"src_b": 184.36,
+"out_a": 370.6729,
+"out_b": 370.9646,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "the"
+},
+{
+"v": "5",
+"src_a": 185.45,
+"src_b": 187.16,
+"out_a": 371.1646,
+"out_b": 372.7191,
+"tempo": 1.1,
+"rate_out": 11.15,
+"text": "truck, the operational team has received the data."
+},
+{
+"v": "5",
+"src_a": 199.91,
+"src_b": 202.13,
+"out_a": 373.0191,
+"out_b": 375.0373,
+"tempo": 1.1,
+"rate_out": 9.86,
+"text": "when the truck team confirmed that what is completed, the furniture pickup."
+},
+{
+"v": "5",
+"src_a": 214.15,
+"src_b": 216.42,
+"out_a": 375.3373,
+"out_b": 377.4009,
+"tempo": 1.1,
+"rate_out": 7.01,
+"text": "Then we are extracting the field, the form field, to our"
+},
+{
+"v": "5",
+"src_a": 216.75,
+"src_b": 226.85,
+"out_a": 377.6009,
+"out_b": 386.7827,
+"tempo": 1.1,
+"rate_out": 7.22,
+"text": "code note. So the code note is to get the job ID, the key return method, and the key note. So we want to know where that particular, where the details, the credentials, the key return is dropped. Is it dropped at the office, or at the agent, or anywhere?"
+},
+{
+"v": "5",
+"src_a": 231.63,
+"src_b": 236.58,
+"out_a": 387.0827,
+"out_b": 391.5827,
+"tempo": 1.1,
+"rate_out": 8.16,
+"text": "we fetch the job details using the job ID and also here I'm being a verification Just so I can put a seasick for us not to"
+},
+{
+"v": "5",
+"src_a": 236.97,
+"src_b": 241.99,
+"out_a": 391.7827,
+"out_b": 396.3464,
+"tempo": 1.1,
+"rate_out": 8.57,
+"text": "Approve or update any ID that is not correlating. So this is just for security and that I think so we are validating the job ID"
+},
+{
+"v": "5",
+"src_a": 256.39,
+"src_b": 261.9,
+"out_a": 396.5064,
+"out_b": 401.5155,
+"tempo": 1.1,
+"rate_out": 7.5,
+"text": "And then here is when the job, the job ID, and the one fetched from the database are not correlating. Then we are sending an error message"
+},
+{
+"v": "5",
+"src_a": 262.25,
+"src_b": 262.54,
+"out_a": 401.7155,
+"out_b": 401.9571,
+"tempo": 1.2,
+"rate_out": 4.0,
+"text": "to"
+},
+{
+"v": "5",
+"src_a": 263.19,
+"src_b": 265.88,
+"out_a": 402.1571,
+"out_b": 404.3988,
+"tempo": 1.2,
+"rate_out": 6.83,
+"text": "the data that says what's valid, the job ID does not match."
+},
+{
+"v": "5",
+"src_a": 268.25,
+"src_b": 271.06,
+"out_a": 404.6988,
+"out_b": 407.2533,
+"tempo": 1.1,
+"rate_out": 9.38,
+"text": "Now the third workflow for this particular phase five, which is the pickup and the closeout"
+},
+{
+"v": "5",
+"src_a": 272.09,
+"src_b": 274.7,
+"out_a": 407.4533,
+"out_b": 409.6283,
+"tempo": 1.2,
+"rate_out": 4.54,
+"text": "phase, is now when they've confirmed the"
+},
+{
+"v": "5",
+"src_a": 275.53,
+"src_b": 275.87,
+"out_a": 409.8283,
+"out_b": 410.1374,
+"tempo": 1.1,
+"rate_out": 7.33,
+"text": "pickup,"
+},
+{
+"v": "5",
+"src_a": 293.15,
+"src_b": 294.87,
+"out_a": 410.2974,
+"out_b": 411.8611,
+"tempo": 1.1,
+"rate_out": 9.87,
+"text": "and we are updating the status to what's completed."
+},
+{
+"v": "5",
+"src_a": 455.36,
+"src_b": 456.8,
+"out_a": 412.1611,
+"out_b": 413.4702,
+"tempo": 1.1,
+"rate_out": 12.22,
+"text": "everything has now been officially completed."
+},
+{
+"v": "5",
+"src_a": 469.74,
+"src_b": 471.68,
+"out_a": 413.7702,
+"out_b": 415.5338,
+"tempo": 1.1,
+"rate_out": 8.13,
+"text": "then the status has been updated to completed."
+},
+{
+"v": "5",
+"src_a": 518.65,
+"src_b": 521.14,
+"out_a": 415.8338,
+"out_b": 417.9088,
+"tempo": 1.2,
+"rate_out": 6.37,
+"text": "you can just hit me on comment section or DM"
+},
+{
+"v": "5",
+"src_a": 523.35,
+"src_b": 525.23,
+"out_a": 418.0688,
+"out_b": 419.7779,
+"tempo": 1.1,
+"rate_out": 10.6,
+"text": "we can work together to build something for the business."
+}
+]

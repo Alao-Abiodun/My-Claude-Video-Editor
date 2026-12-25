@@ -8,12 +8,14 @@ import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} fro
 import {C, TILE, Icon, GradText, Glass, FPS} from '../kit';
 import WF from './words_full.json';
 import PF from './pieces_full.json';
+import WL from './words_long.json';
+import PL from './pieces_long.json';
 
-export type Cut = 'full';
+export type Cut = 'full' | 'long';
 export type V = '1' | '2' | '3' | '4' | '5';
 export type Word = {w: string; s: number; e: number; src: number; v: V};
 export type Piece = {v: V; src_a: number; src_b: number; out_a: number; out_b: number; tempo: number};
-const DATA: Record<Cut, {W: Word[]; P: Piece[]}> = {full: {W: WF as Word[], P: PF as Piece[]}};
+const DATA: Record<Cut, {W: Word[]; P: Piece[]}> = {full: {W: WF as Word[], P: PF as Piece[]}, long: {W: WL as Word[], P: PL as Piece[]}};
 export const VID: Record<V, string> = {1: 'media/ps_1.mp4', 2: 'media/ps_2.mp4', 3: 'media/ps_3.mp4', 4: 'media/ps_4.mp4', 5: 'media/ps_5.mp4'};
 /** source frame size per video (cropped: burned-in captions and the address bar are removed) */
 export const VS: Record<V, [number, number]> = {1: [1858, 788], 2: [1910, 788], 3: [1786, 788], 4: [1958, 788], 5: [2798, 788]};
@@ -234,7 +236,7 @@ export const Caps: React.FC<{a: number; b: number; keys?: string[]; top?: number
   if (f > F(last.e + 0.9)) return null; // nothing hangs on screen through a long pause
   let keyed = false;
   return (
-    <div style={{position: 'absolute', left: l.left - 20, right: l.right - 20, top: top ?? l.cap, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '6px 18px', fontWeight: 800, fontSize: l.capSize, lineHeight: 1.15, color: '#fff', textShadow: '0 6px 24px rgba(0,0,0,.7)', zIndex: 45}}>
+    <div style={{position: 'absolute', left: l.left - 20, right: l.right - 20, top: top ?? l.cap, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '6px 22px', fontWeight: 800, fontSize: l.capSize, lineHeight: 1.15, color: '#fff', textShadow: '0 6px 24px rgba(0,0,0,.7)', zIndex: 45}}>
       {live.map((x, n) => {
         const clean = norm(x.w);
         const on = f >= F(x.s);
@@ -242,7 +244,7 @@ export const Caps: React.FC<{a: number; b: number; keys?: string[]; top?: number
         const key = !keyed && ks.has(clean);
         if (key) keyed = true;
         return (
-          <span key={n} style={{display: 'inline-block', opacity: on ? 1 : 0, transform: `scale(${1.2 - 0.2 * q})`, ...(key ? {background: C.grad, color: '#1a1030', padding: '0 16px', borderRadius: 14, textShadow: 'none'} : {})}}>{x.w.replace(/[.,]$/, '')}</span>
+          <span key={n} style={{display: 'inline-block', opacity: on ? 1 : 0, transform: `scale(${1.1 - 0.1 * q})`, ...(key ? {background: C.grad, color: '#1a1030', padding: '0 16px', borderRadius: 14, textShadow: 'none'} : {})}}>{x.w.replace(/[.,]$/, '')}</span>
         );
       })}
     </div>

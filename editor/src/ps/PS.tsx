@@ -6,12 +6,12 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {C, GradText, FPS, Icon} from '../kit';
-import {TL, Cut, V, LAYS, EnvCtx, useL, F, clamp, easeOut, lerp, Pop, HL, Kin, PillTag, Box, Sc, Enter, Caps, Rec, RecCfg} from './engine';
+import {TL, Cut, V, LAYS, EnvCtx, useL, F, clamp, easeOut, lerp, Pop, HL, Kin, PillTag, Box, Sc, Enter, Caps, Rec, RecCfg, VS} from './engine';
 import {GridBg, GI, Net, GCard, Plain, Result, Logo, ToolCard, MailPhone, PhaseBar, MiniFlow, PHASES, PICON} from './viz';
 
 type Times = Record<string, number>;
 type GP = {a: number; b: number; k: Times};
-type Def = {id: string; v: V; from: number; to: number; enter: Enter; times?: (T: TL) => Times; G?: React.FC<GP>; rec?: (T: TL) => RecCfg; flow?: string[]; look?: 'tilt'; exitZoom?: boolean; riser?: boolean; phase?: number};
+type Def = {id: string; v: V; from: number; to: number; enter: Enter; walk?: Walk; times?: (T: TL) => Times; G?: React.FC<GP>; rec?: (T: TL) => RecCfg; flow?: string[]; look?: 'tilt'; exitZoom?: boolean; riser?: boolean; phase?: number};
 const RED = '#ff4d5e';
 
 /** [key, word, source second, video] -> on-cut times (with a pop) */
@@ -562,6 +562,177 @@ const PICK = (T: TL): RecCfg => {
 };
 const FLOW = [['tally', 'n8n', 'monday', 'gmail'], ['tally', 'n8n', 'gmail', 'monday', 'gcal'], ['webhook', 'airtable', 'ninja', 'gmail', 'gcal'], ['airtable', 'gmail', 'ninja', 'gcal'], ['airtable', 'gmail', 'tally', 'airtable']];
 
+
+/* ================= full walkthrough cut: canvas walks + explainer graphics ================= */
+type WChip = [string, string, number, string?]; // [word, chip text, source second, colour]
+type Walk = {pill: string; mini: number; chips: WChip[]; cy?: number; z?: number; from?: number; to?: number; blurs?: [number, number, number, number, number, number][]};
+/** the n8n canvas, panned left to right while the step-by-step is explained */
+const walkCfg = (T: TL, v: V, w: Walk, a: number, b: number): RecCfg => {
+  const [SW] = VS[v];
+  const cams: {t: number; cx: number; cy: number; z: number}[] = [];
+  const n = Math.max(2, Math.ceil((b - a) / 0.3));
+  const x0 = w.from ?? 0, x1 = w.to ?? SW;
+  for (let i = 0; i <= n; i++) cams.push({t: a + ((b - a) * i) / n, cx: lerp(x0, x1, i / n), cy: w.cy ?? 394, z: w.z ?? 1});
+  const chips = w.chips.filter(([wd, , src]) => T.has(wd, src, v)).map(([wd, text, src, bg], i, arr) => {
+    const t = T.q(wd, src, v);
+    const nx = arr[i + 1] ? T.q(arr[i + 1][0], arr[i + 1][2], v) - 0.2 : b;
+    return {t, b: Math.min(nx, t + 4.5), text, bg};
+  });
+  const blurs = (w.blurs ?? []).map(([sa, sb, x, y, bw, bh]) => ({a: at(T, sa, v) - 0.1, b: till(T, sb, v), x, y, w: bw, h: bh}));
+  return {v, pill: w.pill, dot: C.y, mini: w.mini, cams, chips, nodes: [], blurs};
+};
+
+type ExCard = {logo?: string; n?: string; c?: string; title: string; sub?: string; w: [string, number]; tag?: string};
+type Ex = {pill?: string; head: string; keys: [string, number][]; cards: ExCard[]; plain?: {term: string; means: string; n: string; w: [string, number]}; result?: {text: string; w: [string, number]}; row?: boolean; flip?: {from: string; to: string; w: [string, number]}};
+/** a short explainer: headline, the steps as cards (logo or icon), an optional plain-English card and result */
+const mkEx = (v: V, ex: Ex) => {
+  const G: React.FC<GP> = ({a, b, k}) => {
+    const l = useL();
+    const reel = l.fmt === 'reel';
+    const row = ex.row && ex.cards.length <= 2;
+    return (
+      <Sc a={a} b={b} enter="none">
+        <Box gap={28} justify="center">
+          {ex.pill && <Pop t={a}><PillTag text={ex.pill} dot={C.y} /></Pop>}
+          <HL size={reel ? 66 : 54} text={ex.head} keys={ex.keys.map((_, i) => k[`h${i}`])} />
+          {ex.flip && <Row style={{justifyContent: 'center'}}><Pop t={a + 0.2}><Flip t={k.flip} from={ex.flip.from} to={ex.flip.to} size={reel ? 50 : 42} /></Pop></Row>}
+          <div style={{display: 'flex', flexDirection: row ? 'row' : 'column', gap: 18 * l.k, alignItems: row ? 'flex-start' : 'stretch'}}>
+            {ex.cards.map((c, i) => {
+              const t = k[`c${i}`];
+              return (
+                <Pop key={i} t={t} from={row ? 'u' : 'l'} style={row ? {flex: 1} : undefined}>
+                  <div style={{position: 'relative'}}>
+                    {c.tag && <div style={{position: 'absolute', right: 14 * l.k, top: -14 * l.k, zIndex: 2, fontWeight: 800, fontSize: 22 * l.k, padding: `${3 * l.k}px ${14 * l.k}px`, borderRadius: 99, background: c.tag === 'NO' ? RED : '#22c55e'}}>{c.tag}</div>}
+                    {c.logo ? <ToolCard id={c.logo} t={t} line={c.sub} size={0.82} /> : <GCard n={c.n ?? 'bolt'} c={c.c ?? 'o'} t={t} title={c.title} sub={c.sub} size={0.82} />}
+                  </div>
+                </Pop>
+              );
+            })}
+          </div>
+          {ex.plain && <Pop t={k.plain} from="u"><Plain term={ex.plain.term} means={ex.plain.means} n={ex.plain.n} c="o" t={k.plain} /></Pop>}
+          {ex.result && <Pop t={k.result} from="u" style={{alignSelf: 'center'}}><Result text={ex.result.text} /></Pop>}
+        </Box>
+      </Sc>
+    );
+  };
+  const times = (T: TL) => {
+    const o: Times = {};
+    ex.keys.forEach(([w, s], i) => (o[`h${i}`] = T.w(w, s, v)));
+    ex.cards.forEach((c, i) => (o[`c${i}`] = T.w(c.w[0], c.w[1], v)));
+    if (ex.plain) o.plain = T.w(ex.plain.w[0], ex.plain.w[1], v);
+    if (ex.result) o.result = T.w(ex.result.w[0], ex.result.w[1], v);
+    if (ex.flip) o.flip = T.w(ex.flip.w[0], ex.flip.w[1], v);
+    return o;
+  };
+  return {G, times};
+};
+const EX = (id: string, v: V, from: number, to: number, enter: Enter, ex: Ex, extra: Partial<Def> = {}): Def => {
+  const {G, times} = mkEx(v, ex);
+  return {id, v, from, to, enter, G, times, ...extra};
+};
+const WK = (id: string, v: V, from: number, to: number, enter: Enter, w: Walk, extra: Partial<Def> = {}): Def => ({id, v, from, to, enter, walk: w, ...extra});
+
+const FORM_L = (T: TL): RecCfg => {
+  const base = FORM(T);
+  if (T.cut !== 'long') return base;
+  const A = (s: number) => at(T, s, '2');
+  return {
+    ...base,
+    nodes: [{t: A(144.4), i: 0}],
+    cams: [{t: A(144.4), cx: 720, cy: 300, z: 2.3}, {t: A(153.95), cx: 720, cy: 300, z: 2.3}, {t: A(179.4), cx: 720, cy: 330, z: 2.3}],
+    chips: [{t: A(145.2), b: A(150.4), text: 'Stairs? How many rooms?'}, ...(base.chips ?? []), {t: A(184.4), b: A(188.3), text: 'Items, bespoke pieces + add-ons'}],
+    blurs: [[144.0, 145.0, 365], [145.0, 146.6, 445], [146.6, 149.2, 290], [149.2, 151.2, 185], [151.2, 154.2, 60]].map(([sa, sb, h]) => ({a: A(sa) - 0.1, b: A(sb), x: 410, y: 0, w: 480, h})),
+  };
+};
+const PICK_L = (T: TL): RecCfg => {
+  const base = PICK(T);
+  if (!T.has('scheduled.', 166.98, '5')) return base;
+  const A = (s: number) => at(T, s, '5');
+  return {...base, chips: [...(base.chips ?? []), {t: A(161.0), b: A(167.3) + 0.6, text: 'Marked: pickup scheduled ✓'}], cams: [...base.cams, {t: A(160.7), cx: 1700, cy: 394, z: 1.0}]};
+};
+
+const LONG_PLAN = (): Def[] => [
+  {...SCENES_REF('HOOK'), from: 1.5},
+  SCENES_REF('MAP'),
+  WK('W1A', '1', 15.0, 26.0, 'zoom', {pill: 'Phase 1 · Lead capture', mini: 0, chips: [['capture.', 'Lead capture = every enquiry saved, automatically', 18.4], ['interested', 'Homeowners & agents fill one form', 21.6]]}, {phase: 0}),
+  {...SCENES_REF('TALLY'), phase: undefined},
+  EX('STRUCT', '1', 43.5, 52.0, 'r', {head: 'Raw form answers,|*cleaned up* first', keys: [['structure', 46.1]], cards: [
+    {logo: 'tally', title: 'Tally', sub: 'raw answers come in', w: ['so', 43.78]},
+    {n: 'edit', c: 'b', title: 'Set Field node', sub: 'renames & tidies every field', w: ['structure', 46.1]},
+    {n: 'list', c: 'g', title: 'Clean record', sub: 'ready to save in the CRM', w: ['data', 45.5]},
+  ]}),
+  SCENES_REF('REC1'),
+  WK('W1B', '1', 86.5, 93.0, 'r', {pill: 'New lead or existing?', mini: 0, chips: [['if', 'IF node = a yes / no check', 87.6], ['create', 'Not found → create it', 91.6]], blurs: [[88.3, 91.0, 0, 0, 610, 788], [88.3, 91.0, 1230, 0, 628, 788]]}),
+  EX('UPD', '1', 102.0, 120.5, 'tilt', {head: 'Already saved?|*Update* it, then stop', keys: [['update', 102.8], ['stop', 117.82]], cards: [
+    {logo: 'monday', title: 'Monday.com', sub: 'finds the lead by its item ID', w: ['ID', 103.9]},
+    {logo: 'gmail', title: 'Gmail', sub: 'office gets the update', w: ['office.', 114.0]},
+    {n: 'x', c: 'r', title: 'No Operation', sub: 'nothing else to do, so it stops', w: ['stop', 117.82]},
+  ], result: {text: 'No duplicate leads', w: ['nothing.', 119.4]}}),
+  {...SCENES_REF('MAIL1'), from: 131.0, times: (T) => ({...pk(T, '1', [['office', 'office', 137.7], ['reply', 'reply', 140.0]]), styling: T.q('client.', 140.7, '1') + 0.6})},
+  WK('W1D', '1', 174.0, 181.0, 'l', {pill: 'Sent to the right team', mini: 0, chips: [['styling', 'Styling · Renovation · Both', 174.6]], from: 700}),
+  SCENES_REF('DEMO1'),
+  EX('ERR', '1', 392.0, 396.5, 'zoom', {head: 'Errors get *logged*,|never lost', keys: [['logger', 393.7]], row: true, cards: [{n: 'bell', c: 'r', title: 'Error logger', sub: 'catches any step that fails', w: ['error', 393.5]}]}),
+  {...SCENES_REF('VISIT'), from: 51.0},
+  EX('IDURL', '2', 77.5, 122.0, 'l', {head: 'Every job keeps|its own *ID*', keys: [['ID', 87.7]], cards: [
+    {logo: 'gmail', title: 'Gmail', sub: 'quote form link sent to the styling team', w: ['email', 81.9]},
+    {n: 'link', c: 'b', title: 'Link + item ID', sub: 'the lead\'s ID rides along in the URL', w: ['ID', 87.7]},
+    {n: 'hash', c: 'g', title: 'Hidden field', sub: 'the team never sees it, the system tracks it', w: ['hidden', 117.3]},
+  ], plain: {term: 'Hidden field', means: 'a form answer filled in for you, used to track the job', n: 'link', w: ['hidden', 117.3]}}),
+  {...SCENES_REF('FORM'), from: 144.0, rec: FORM_L},
+  EX('FMT', '2', 195.0, 210.0, 'u', {head: 'Answers *formatted*|for the quote PDF', keys: [['formatting', 197.9]], cards: [
+    {logo: 'tally', title: 'Tally', sub: 'quote form submitted', w: ['tally', 195.6]},
+    {n: 'chip', c: 'b', title: 'Format data', sub: 'messy answers into clean rows', w: ['formatting', 197.9]},
+    {n: 'doc', c: 'o', title: 'Prepare PDF data', sub: 'rooms, items, prices, totals', w: ['PDF', 209.0]},
+  ]}),
+  EX('JWT', '2', 218.0, 234.0, 'zoom', {head: 'A fresh *token*|for every run', keys: [['token', 230.12]], row: true, cards: [
+    {n: 'doc', c: 'o', title: 'PDF Generator API', sub: 'builds the branded quote', w: ['API.', 222.6]},
+  ], plain: {term: 'JWT token', means: 'a short-lived pass that lets n8n use the PDF API safely', n: 'bolt', w: ['token', 230.12]}}),
+  {...SCENES_REF('PDF'), from: 272.0},
+  EX('ATTACH', '2', 307.0, 320.15, 'r', {head: 'The PDF gets *attached*|to the lead', keys: [['column.', 319.8]], cards: [
+    {logo: 'monday', title: 'Monday.com', sub: 'no ready-made n8n node for files', w: ['native', 310.34]},
+    {n: 'gear', c: 'b', title: 'API + GraphQL', sub: 'n8n talks to Monday.com directly', w: ['API', 311.9]},
+    {n: 'doc', c: 'g', title: 'Quote PDF on the lead', sub: 'in the file column', w: ['column.', 319.8]},
+  ], plain: {term: 'API', means: 'a direct line between two apps, no clicking needed', n: 'gear', w: ['API', 311.9]}}),
+  EX('TASK', '2', 320.2, 330.0, 'tilt', {head: 'A *follow-up task*|for the team', keys: [['followup', 324.72]], row: true, cards: [
+    {logo: 'monday', title: 'Monday.com', sub: 'follow-up task created', w: ['task.', 325.0]},
+  ]}),
+  SCENES_REF('FOLLOW'),
+  SCENES_REF('QDEMO'),
+  {...SCENES_REF('ACCEPT'), from: 93.5, times: (T) => ({...pk(T, '3', [['button', 'button', 106.8], ['accept', 'accept', 108.2]]), accepted: 9999, twice: 9999})},
+  WK('W3A', '3', 119.4, 139.0, 'zoom', {pill: 'The accept flow', mini: 2, chips: [['trigger', 'Webhook = the Accept click starts the flow', 121.9], ['record.', 'Finds the job record', 125.5], ['twice', 'Accepted before? Then stop', 138.4, '#d97706']]}),
+  SCENES_REF('INV'),
+  EX('REC3', '3', 170.4, 180.0, 'l', {head: 'The record now says|*Accepted*', keys: [['accept', 179.5]], flip: {from: 'Quote Sent', to: 'Accepted ✓', w: ['accept', 179.5]}, cards: [
+    {logo: 'airtable', title: 'Airtable', sub: 'date accepted + quote total saved', w: ['date', 175.96]},
+  ]}),
+  SCENES_REF('CLOSE'),
+  SCENES_REF('ADEMO'),
+  WK('W3B', '3', 273.9, 294.0, 'r', {pill: 'The live run, step by step', mini: 2, chips: [['invoice.', 'Client exists → invoice created', 285.1], ['event.', 'Follow-up closed · reminder deleted', 287.9], ['form', 'Access form sent ✓', 290.2]], from: 300}),
+  SCENES_REF('PACK'),
+  SCENES_REF('CRON'),
+  SCENES_REF('ONCE'),
+  SCENES_REF('UDEMO'),
+  WK('W4A', '4', 322.5, 335.0, 'zoom', {pill: 'The upsell workflow', mini: 3, chips: [['trigger.', 'Form sent → this workflow starts', 325.9], ['picked', 'The chosen service is picked up', 333.9]]}),
+  EX('PREF', '4', 398.5, 417.5, 'u', {head: 'Picked a date?|It\'s *booked*', keys: [['preferred', 399.3]], row: true, cards: [
+    {logo: 'gcal', title: 'Google Calendar', sub: 'date chosen: event + ops email', w: ['calendar', 403.9], tag: 'YES'},
+    {logo: 'gmail', title: 'Gmail', sub: 'no date: ops team calls the client', w: ['no', 410.6], tag: 'NO'},
+  ]}),
+  SCENES_REF('UPS'),
+  WK('W5A', '5', 23.8, 30.0, 'wipe', {pill: 'Phase 5 · Pickup & close-out', mini: 4, chips: [['scanner', 'Listing scanner = checks if the house has sold', 24.9]]}, {phase: 4}),
+  {...SCENES_REF('SCAN'), phase: undefined},
+  WK('W5B', '5', 74.0, 118.5, 'r', {pill: 'Workflow 1 · pickup initiated', mini: 4, chips: [['three', '3 workflows close the job', 91.6], ['hour', 'Runs every hour', 100.0], ['initiated', 'Sold + pickup not started yet', 117.4]], cy: 300}),
+  {...SCENES_REF('PICK'), rec: PICK_L},
+  WK('W5C', '5', 181.0, 188.0, 'l', {pill: 'Workflow 2 · the crew confirms', mini: 4, chips: [['received', 'Crew gets the job details', 186.0]], from: 0, to: 1400}),
+  SCENES_REF('CREW'),
+  EX('VALID', '5', 231.5, 266.5, 'tilt', {head: 'Wrong job ID?|*Blocked.*', keys: [['validating', 241.4]], cards: [
+    {logo: 'airtable', title: 'Airtable', sub: 'job details fetched by job ID', w: ['fetch', 232.0]},
+    {n: 'filter', c: 'g', title: 'IDs match?', sub: 'only real jobs get updated', w: ['validating', 241.4], tag: 'YES'},
+    {n: 'bell', c: 'r', title: 'Error alert', sub: '"the job ID does not match"', w: ['error', 262.5], tag: 'NO'},
+  ]}),
+  WK('W5D', '5', 268.0, 295.5, 'zoom', {pill: 'Workflow 3 · close-out', mini: 4, chips: [['third', 'Pickup confirmed → close the job', 268.8], ['completed.', 'Status → Completed ✓', 294.5]], from: 1000}),
+  SCENES_REF('DONE'),
+  SCENES_REF('CTA'),
+];
+
 /* ================= the scene list: (video, source range) ================= */
 const SCENES: Def[] = [
   {id: 'HOOK', v: '1', from: 6.5, to: 12.0, enter: 'none', G: HOOK, times: (T) => pk(T, '1', [['auto', 'automating', 7.8], ['op', 'operational', 10.0], ['sys', 'system', 10.6], ['end', 'end-to-end', 11.2]])},
@@ -591,13 +762,16 @@ const SCENES: Def[] = [
   {id: 'CTA', v: '5', from: 516.5, to: 525.5, enter: 'zoom', G: CTA, times: (T) => pk(T, '5', [['comment', 'comment', 520.0], ['dm', 'DM', 520.8], ['build', 'build', 524.0]])},
 ];
 
+const SCENES_REF = (id: string) => SCENES.find((d) => d.id === id)!;
+let LONG: Def[] | null = null;
 export const TAIL = 2.6;
 type Built = {T: TL; scenes: {d: Def; a: number; b: number; k: Times}[]; dur: number; starts: number[]; done: number; barFrom: number};
 const cache: Partial<Record<Cut, Built>> = {};
 export const build = (cut: Cut): Built => {
   if (cache[cut]) return cache[cut]!;
   const T = new TL(cut);
-  const inc = SCENES.map((d) => {
+  const list = cut === 'long' ? (LONG ??= LONG_PLAN()) : SCENES;
+  const inc = list.map((d) => {
     const first = T.first(d.v, d.from, d.to);
     return first ? {d, first: first.s} : null;
   }).filter(Boolean).sort((x, y) => x!.first - y!.first) as {d: Def; first: number}[];
@@ -637,7 +811,7 @@ const Progress: React.FC<{dur: number}> = ({dur}) => {
 const RecScene: React.FC<{a: number; b: number; d: Def; T: TL}> = ({a, b, d, T}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const cfg = d.rec!(T);
+  const cfg = d.walk ? walkCfg(T, d.v, d.walk, a, b) : d.rec!(T);
   let lit = 0;
   for (const n of cfg.nodes ?? []) if (t >= n.t) lit = n.i;
   const mini = cfg.mini !== undefined && f >= F(a) && f < F(b) + 6 ? <MiniFlow nodes={FLOW[cfg.mini]} lit={lit} /> : null;
@@ -686,7 +860,7 @@ export const PS: React.FC<{cut: Cut; fmt: 'reel' | 'feed'; capsAll: boolean}> = 
         <GridBg />
         {scenes.map(({d, a, b, k}) => (
           <React.Fragment key={d.id}>
-            {d.rec ? <RecScene a={a} b={b} d={d} T={T} /> : d.G ? <EnvG G={d.G} a={a} b={b} k={k} caps={capsAll} noCaps={d.id === 'CTA'} /> : null}
+            {d.rec || d.walk ? <RecScene a={a} b={b} d={d} T={T} /> : d.G ? <EnvG G={d.G} a={a} b={b} k={k} caps={capsAll} noCaps={d.id === 'CTA'} /> : null}
           </React.Fragment>
         ))}
         <BadgeL />
