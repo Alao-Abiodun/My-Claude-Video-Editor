@@ -87,3 +87,49 @@ Built with n8n, Tally, Monday.com, Airtable, Gmail, Google Calendar and Invoice 
 If your business still runs on spreadsheets and reminders, I'd be happy to show you what this could look like for you. Book a free call or send me a message.
 
 #automation #n8n #smallbusiness #realestate #workflowautomation #aiautomation
+
+---
+
+# Full walkthrough version (7 min): TikTok, Facebook group, LinkedIn
+
+## TikTok (full)
+Full 7-min build: a staging business that runs itself from first enquiry to furniture pickup 🛠️ Every n8n workflow, node by node. Watch how it blocks double bookings and wrong job IDs.
+
+#n8n #aiautomation #workflowautomation #homestaging #techtok
+
+## Facebook group (full)
+I recorded the full walkthrough of an end-to-end automation I built for a property staging and home styling business. It's about 7 minutes and covers every workflow, so grab a coffee.
+
+A few things in it that might help with your own builds:
+
+• Duplicate protection: before saving a lead, n8n checks Monday.com by a unique name. If the lead already exists, it updates it by item ID instead of creating a second one.
+• Tracking jobs across forms: the lead's item ID is passed in the quote form link as a hidden field, so every form the team fills is tied to the right job.
+• PDF quotes: the form answers are formatted, a fresh JWT token is created on each run, and the PDF Generator API builds the quote. Monday.com has no file upload node, so the PDF is attached with a GraphQL call.
+• Accept only once: when the client taps Accept, it checks whether that quote was already accepted before creating the invoice in Invoice Ninja.
+• Upsells sent once: a daily 9am run finds jobs installed 24 hours ago, sends the offer and marks it as sent so no client gets it twice.
+• Safe close-out: when the listing shows sold, the crew is briefed. Their confirmation form is checked against the job ID, and a mismatch sends an error alert instead of updating the wrong job.
+
+Stack: n8n, Tally, Monday.com, Airtable, Gmail, Google Calendar, Invoice Ninja and a PDF Generator API.
+
+Drop any questions about the nodes below, happy to explain how any part works.
+
+#n8n #automation #workflowautomation #airtable #mondaydotcom #nocode #aiautomation
+
+## LinkedIn (full)
+The hardest part of automating a business isn't the happy path. It's the edge cases: the form submitted twice, the client who clicks Accept two times, the crew confirming the wrong job.
+
+I recorded a full 7-minute walkthrough of a system I built for a property staging and home styling business. It runs the whole job from first enquiry to the furniture coming back after the house sells, and most of the work went into those edge cases:
+
+• A lead that already exists gets updated, not duplicated
+• Every job carries its own ID through each form, so nothing gets mixed up
+• A quote can only be accepted once, so there's no double invoice
+• Upsell offers go out once per client, never twice
+• A pickup confirmation with the wrong job ID is blocked and flagged
+
+Along the way, quotes become branded PDFs, follow-ups land in the calendar, invoices are created automatically and the team is notified at every step.
+
+Built with n8n, Tally, Monday.com, Airtable, Gmail, Google Calendar and Invoice Ninja.
+
+If your operations still depend on someone remembering the next step, I'd be glad to talk through what this could look like for your business. Book a free call or send me a message.
+
+#automation #n8n #workflowautomation #smallbusiness #realestate #aiautomation
